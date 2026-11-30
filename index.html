@@ -6,6 +6,12 @@
 <title>노스포</title>
 <meta name="description" content="결과는 숨기고 하이라이트만. 해외축구·KBO·LCK·UFC 스포일러 없는 하이라이트.">
 <meta name="theme-color" content="#0A0A0B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="노스포">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -175,6 +181,20 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
 .shield p { color: var(--t2); font-size: 14px; }
 .p-foot { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); min-height: 64px; }
 .p-note { color: var(--t2); font-size: 14px; }
+.p-time { flex-shrink: 0; align-self: center; padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--t2); font-variant-numeric: tabular-nums; }
+.p-btn.resume { background: #30D158; color: #000; }
+.p-favs { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 12px 12px; color: var(--t3); font-size: 13px; }
+.p-favs:empty { display: none; }
+.p-btn.fav[aria-pressed="true"] { background: #FFD60A; color: #000; }
+/* 크게 보기: 위아래 글자를 숨기고 영상만 크게 (조작 버튼은 남김) */
+.player.max .p-bar, .player.max .p-foot, .player.max .p-favs { display: none; }
+.player.max .p-ctrl { order: 2; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.player.max .frame { max-width: min(100vw, calc((100dvh - 56px) * 16 / 9)); }
+.star { color: #FFD60A; font-size: 13px; margin-left: 4px; }
+.install { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--s1); font-size: 14px; color: var(--t2); margin-bottom: -12px; }
+.install b { color: var(--text); }
+.install .go-i { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.install .x { width: 28px; height: 28px; color: var(--t3); font-size: 18px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -212,12 +232,17 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
     <div class="p-title"><div class="l" id="pLeague"></div><div class="t" id="pTitle"></div></div>
   </div>
   <div class="p-ctrl" id="pCtrl">
+    <button class="p-btn resume" id="pResume" hidden></button>
+    <button class="p-btn" data-ctl="play" id="pPlay">일시정지</button>
+    <span class="p-time" id="pTime" aria-label="지금까지 본 시간">0:00</span>
+    <button class="p-btn" data-ctl="back60" aria-label="1분 뒤로">−1분</button>
     <button class="p-btn" data-ctl="back10" aria-label="10초 뒤로">−10초</button>
     <button class="p-btn" data-ctl="fwd10" aria-label="10초 앞으로">+10초</button>
+    <button class="p-btn" data-ctl="fwd60" aria-label="1분 앞으로">+1분</button>
     <button class="p-btn" data-ctl="rate" id="pRate">1배속</button>
     <button class="p-btn" data-ctl="mute" id="pMute">소리 끄기</button>
     <button class="p-btn" id="pCC">자막 켜기</button>
-    <button class="p-btn" id="pFull" hidden>전체화면</button>
+    <button class="p-btn" id="pFull">크게 보기</button>
   </div>
   <div class="stage">
     <div class="frame" id="frame">
@@ -227,6 +252,7 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
     </div>
   </div>
   <div class="p-foot" id="pFoot"></div>
+  <div class="p-favs" id="pFavs"></div>
 </div>
 
 <script>
@@ -255,6 +281,15 @@ const RECENT_DAYS = 14;
 let span = RECENT_DAYS;   // 목록에 보여줄 기간(일). '이전 경기 더 보기'를 누르면 2주씩 늘어남
 const todayKST = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 const watched = new Set(store.get('nospo.watched', []));
+// 내 팀 (이 기기에만 저장)
+const favs = new Set(store.get('nospo.fav', []));
+const isFavTeam = t => favs.has(t);
+const isFav = m => m.teams.split(' vs ').some(isFavTeam);
+const STAR = t => isFavTeam(t) ? '<span class="star" aria-label="내 팀">★</span>' : '';
+// 이어보기 위치 {영상id: 초}
+const pos = store.get('nospo.pos', {});
+const savePos = () => { const k = Object.keys(pos); if (k.length > 200) k.slice(0, k.length - 200).forEach(x => delete pos[x]); store.set('nospo.pos', pos); };
+const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 
 // ── 데이터 ──
 function normalize(m) {
@@ -360,9 +395,11 @@ function render() {
   rest.forEach(m => days.set(m.date, [...(days.get(m.date) || []), m]));
   const md = s => `${Number(s.slice(5, 7))}월 ${Number(s.slice(8))}일`;
   const range = pickDate ? '' : `<div class="range"><div><b>${md(daysAgo(span))} ~ ${md(todayKST())}</b> 경기를 보고 있어요</div></div>`;
-  $('main').innerHTML = range + bar + hero + [...days].map(([d, ms]) => {
+  const mine = pickDate ? [] : inSport.filter(isFav).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
+  $('main').innerHTML = installHtml() + range + bar + favSec + hero + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
-    return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.name.includes('월') ? lab.code.slice(6) : lab.code}</span></h2><div class="list">${ms.map(rowHtml).join('')}</div></section>`;
+    return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.name.includes('월') ? lab.code.slice(6) : lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
   }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
 }
 const SEEN = m => m.videos.some(v => watched.has(v.id)) ? '<span class="seen">시청함</span>' : '';
@@ -383,9 +420,9 @@ function heroHtml(m) {
       <div class="left">
         <div class="meta"><span class="new">NEW</span><span class="si" style="color:#fff">${SICON[m.sport] || ''}</span>${esc(m.league)} · ${dayLabel(m.date).name}${m.time ? ' ' + m.time : ''} ${KRB(m)} ${SEEN(m)}</div>
         <div class="matchup">
-          <div class="side">${badge(a, 'xl')}<span class="nm">${esc(a)}</span></div>
+          <div class="side">${badge(a, 'xl')}<span class="nm">${esc(a)}${STAR(a)}</span></div>
           <div class="vsbox"><span class="q">VS</span></div>
-          <div class="side">${badge(b, 'xl')}<span class="nm">${esc(b)}</span></div>
+          <div class="side">${badge(b, 'xl')}<span class="nm">${esc(b)}${STAR(b)}</span></div>
         </div>
       </div>
       <div class="cta">
@@ -421,8 +458,8 @@ function rowHtml(m, withSport) {
   return `<article class="row ${m.sport}" ${playAttr(m)} role="button" tabindex="0" aria-label="${esc(m.teams)} 하이라이트 재생">
     <div class="teams">
       <div class="lg"><span class="si">${SICON[m.sport] || ''}</span>${withSport ? `<span class="sp">${SPORTS[m.sport].name}</span> · ` : ''}${esc(m.league)}${series}${TIME(m)} ${KRB(m)} ${SEEN(m)}</div>
-      <div class="tm">${badge(a)}<span>${esc(a)}</span></div>
-      <div class="tm">${badge(b)}<span>${esc(b)}</span></div>
+      <div class="tm">${badge(a)}<span>${esc(a)}${STAR(a)}</span></div>
+      <div class="tm">${badge(b)}<span>${esc(b)}${STAR(b)}</span></div>
       ${extras(m, 'mini') ? `<div class="more">${extras(m, 'mini')}</div>` : ''}
     </div>
     <div class="right"><span class="go">${PLAY_ICON}</span></div>
@@ -464,7 +501,8 @@ window.onYouTubeIframeAPIReady = () => { ytReady = true; };
 (() => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
 const IOS = /iP(hone|od)/.test(navigator.userAgent);
 // 아이폰은 사이트 쪽 전체화면이 안 돼서 유튜브 기본 전체화면 버튼을 켬 (폰을 돌리면 가로로 꽉 참)
-const VARS = { autoplay: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, fs: IOS ? 1 : 0, cc_load_policy: 0, hl: 'ko' };
+// controls:0 → 유튜브 재생바·전체 길이를 숨김 (조작은 위쪽 버튼으로)
+const VARS = { autoplay: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, controls: 0, disablekb: 1, fs: 0, cc_load_policy: 0, hl: 'ko' };
 // 유튜브 제목은 재생 시작 직후에만 뜨므로 처음 몇 초만 가림 (영상 속 점수판은 가리지 않음)
 let coverTimer = null;
 function flashCover(ms = 4500) { $('coverTop').classList.add('on'); clearTimeout(coverTimer); coverTimer = setTimeout(() => $('coverTop').classList.remove('on'), ms); }
@@ -500,6 +538,7 @@ function onState(e) {
     shield(`<button class="big" id="resume" aria-label="계속 보기">${PLAY_ICON}</button><p>일시정지 · 추천 영상은 가려 뒀어요</p>`);
     $('resume').onclick = () => { shield(''); yt.playVideo(); };
   } else if (e.data === S.ENDED) {
+    if (current) { delete pos[current.v.id]; savePos(); }
     const next = nextGame();
     shield(next
       ? `<p>게임 ${current.n} 끝</p><button class="p-btn" id="goNext">게임 ${next.n} 보기</button>`
@@ -512,6 +551,32 @@ function onState(e) {
     if (!ccOn) setCC(false);
   }
 }
+// 영상을 열 때: 이어보기 버튼, 내 팀 버튼
+function afterOpen(m, v) {
+  const p = pos[v.id];
+  $('pResume').hidden = !(p > 20);
+  if (p > 20) { $('pResume').textContent = `이어보기 ${mmss(p)}`; $('pResume').onclick = () => { yt?.seekTo?.(p, true); yt?.playVideo?.(); $('pResume').hidden = true; }; }
+  favButtons(m);
+}
+function favButtons(m) {
+  const ts = m.teams.split(' vs ').filter(Boolean);
+  $('pFavs').innerHTML = '<span>내 팀</span>' + ts.map(t => `<button class="p-btn fav" data-team="${esc(t)}" aria-pressed="${isFavTeam(t)}">${isFavTeam(t) ? '★' : '☆'} ${esc(t)}</button>`).join('');
+  $('pFavs').querySelectorAll('[data-team]').forEach(b => b.onclick = () => {
+    const t = b.dataset.team;
+    favs.has(t) ? favs.delete(t) : favs.add(t);
+    store.set('nospo.fav', [...favs]);
+    favButtons(m);
+  });
+}
+// 1초마다: 본 시간 표시, 재생 버튼 글자, 이어보기 위치 저장
+let tick = 0;
+setInterval(() => {
+  if (!$('player').classList.contains('on') || !yt?.getCurrentTime || !current) return;
+  const t = yt.getCurrentTime() || 0, st = yt.getPlayerState?.();
+  $('pTime').textContent = mmss(t);
+  $('pPlay').textContent = st === 1 || st === 3 ? '일시정지' : '재생';
+  if (st === 1 && ++tick % 5 === 0 && t > 20) { pos[current.v.id] = Math.floor(t); savePos(); }
+}, 1000);
 function markWatched(id) { watched.add(id); store.set('nospo.watched', [...watched].slice(-500)); }
 let pushed = false;
 function show(m, title) {
@@ -520,8 +585,8 @@ function show(m, title) {
   $('pTitle').textContent = title;
   $('player').classList.add('on');
   document.body.style.overflow = 'hidden';
-  $('pFull').hidden = IOS || !$('frame').requestFullscreen;
   $('pRate').textContent = '1배속';
+  $('pTime').textContent = '0:00';
 }
 function openVideo(m, v) {
   if (!v) return;
@@ -532,7 +597,7 @@ function openVideo(m, v) {
     ? opts.map(x => `<button class="p-btn" data-v="${x.id}" ${x === v ? 'aria-current="true"' : ''}>${esc(x.label)}</button>`).join('')
     : '';
   $('pFoot').querySelectorAll('[data-v]').forEach(b => b.onclick = () => openVideo(m, m.videos.find(x => x.id === b.dataset.v)));
-  mountVideo(v.id); markWatched(v.id);
+  mountVideo(v.id); markWatched(v.id); afterOpen(m, v);
 }
 // 전체 게임 수가 보이면 스포일러라서, 지금 게임과 "다음 게임" 버튼만 보여 줌
 function nextGame() {
@@ -550,13 +615,15 @@ function openGame(m, n) {
     if (next) openGame(m, next.n);
     else $('pFoot').innerHTML = `<span class="p-note">이 경기는 게임 ${n}에서 끝났어요</span>`;
   };
-  mountVideo(v.id); markWatched(v.id);
+  mountVideo(v.id); markWatched(v.id); afterOpen(m, v);
 }
 function closePlayer(fromHistory) {
   if (pushed && fromHistory !== true) { pushed = false; history.back(); return; }   // popstate에서 다시 닫힘
   pushed = false;
   $('player').classList.remove('on');
   document.body.style.overflow = '';
+  try { const t = yt?.getCurrentTime?.(); if (current && t > 20 && yt.getPlayerState() !== 0) { pos[current.v.id] = Math.floor(t); savePos(); } } catch {}
+  $('player').classList.remove('max'); $('pFull').textContent = '크게 보기';
   if (yt?.stopVideo) yt.stopVideo();
   else { const f = $('yt'); if (f?.tagName === 'IFRAME') f.src = 'about:blank'; }
   if (document.fullscreenElement) document.exitFullscreen();
@@ -570,19 +637,41 @@ const RATES = [1, 1.25, 1.5, 2, 0.75];
 $('pCtrl').addEventListener('click', e => {
   const c = e.target.closest('[data-ctl]')?.dataset.ctl;
   if (!c || !yt?.getCurrentTime) return;
-  if (c === 'back10') yt.seekTo(Math.max(0, yt.getCurrentTime() - 10), true);
-  if (c === 'fwd10') yt.seekTo(yt.getCurrentTime() + 10, true);
+  if (c === 'play') { if (yt.getPlayerState() === 1) yt.pauseVideo(); else { shield(''); yt.playVideo(); } }
+  if (c === 'back10' || c === 'back60') yt.seekTo(Math.max(0, yt.getCurrentTime() - (c === 'back10' ? 10 : 60)), true);
+  if (c === 'fwd10' || c === 'fwd60') yt.seekTo(yt.getCurrentTime() + (c === 'fwd10' ? 10 : 60), true);
   if (c === 'rate') { const r = RATES[(RATES.indexOf(yt.getPlaybackRate()) + 1) % RATES.length]; yt.setPlaybackRate(r); $('pRate').textContent = r + '배속'; }
   if (c === 'mute') { if (yt.isMuted()) { yt.unMute(); $('pMute').textContent = '소리 끄기'; } else { yt.mute(); $('pMute').textContent = '소리 켜기'; } }
 });
 $('pCC').onclick = () => setCC(!ccOn);
+// 크게 보기: 안드로이드·PC는 진짜 전체화면(+가로 회전), 아이폰은 화면 안에서 영상만 크게 (폰을 돌리면 가로로 꽉 참)
+const setMax = on => { $('player').classList.toggle('max', on); $('pFull').textContent = on ? '작게 보기' : '크게 보기'; };
 $('pFull').onclick = async () => {
   if (document.fullscreenElement) { try { screen.orientation?.unlock?.(); } catch {} return document.exitFullscreen(); }
-  try { await $('frame').requestFullscreen({ navigationUI: 'hide' }); } catch { return; }
+  if ($('player').classList.contains('max')) return setMax(false);
+  setMax(true);
+  if (IOS || !$('player').requestFullscreen) return;
+  try { await $('player').requestFullscreen({ navigationUI: 'hide' }); } catch { return; }
   try { await screen.orientation?.lock?.('landscape'); } catch {}   // 안드로이드: 자동으로 가로 회전
 };
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { try { screen.orientation?.unlock?.(); } catch {} } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { setMax(false); try { screen.orientation?.unlock?.(); } catch {} } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList?.contains('row')) e.target.click(); if (e.key === 'Escape' && $('player').classList.contains('on') && !document.fullscreenElement) closePlayer(); });
+
+// 홈 화면 앱 설치 안내 (한 번 닫으면 다시 안 뜸)
+let installEvt = null;
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function installHtml() {
+  if (STANDALONE || store.get('nospo.noInstall', false)) return '';
+  if (installEvt) return `<div class="install"><span><b>앱으로 설치</b>하면 홈 화면에서 바로 열려요</span><button class="go-i" id="doInstall">설치</button><button class="x" id="noInstall" aria-label="안내 닫기">×</button></div>`;
+  if (IOS) return `<div class="install"><span>아래 <b>공유 버튼 → 홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요</span><button class="x" id="noInstall" aria-label="안내 닫기">×</button></div>`;
+  return '';
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
+document.addEventListener('click', async e => {
+  if (e.target.id === 'noInstall') { store.set('nospo.noInstall', true); render(); }
+  if (e.target.id === 'doInstall' && installEvt) { installEvt.prompt(); const r = await installEvt.userChoice.catch(() => ({})); installEvt = null; if (r.outcome === 'accepted') store.set('nospo.noInstall', true); render(); }
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 load();
 setInterval(() => { if (!$('player').classList.contains('on')) load(); }, 10 * 60 * 1000);
