@@ -26,6 +26,8 @@ jobs:
       - run: node scripts/update.mjs
       - name: 경기 일정 (실패해도 하이라이트 수집은 계속)
         run: node scripts/schedule.mjs || true
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
       - name: 변경 사항 커밋
         run: |
           git config user.name "nospo-bot"
