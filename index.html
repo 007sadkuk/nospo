@@ -181,6 +181,7 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
 .shield p { color: var(--t2); font-size: 14px; }
 .p-foot { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); min-height: 64px; }
 .p-note { color: var(--t2); font-size: 14px; }
+.p-time[hidden] { display: none; }
 .p-time { flex-shrink: 0; align-self: center; padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--t2); font-variant-numeric: tabular-nums; }
 .p-btn.resume { background: #30D158; color: #000; }
 .p-favs { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 12px 12px; color: var(--t3); font-size: 13px; }
@@ -190,6 +191,13 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
 .player.max .p-bar, .player.max .p-foot, .player.max .p-favs { display: none; }
 .player.max .p-ctrl { order: 2; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
 .player.max .frame { max-width: min(100vw, calc((100dvh - 56px) * 16 / 9)); }
+.row.up { cursor: default; gap: 16px; }
+.row.up:hover { background: none; }
+.row.up .when { display: flex; flex-direction: column; align-items: center; min-width: 44px; font-variant-numeric: tabular-nums; }
+.row.up .when b { font-size: 12px; color: var(--t3); font-weight: 700; }
+.row.up .when span { font-size: 16px; font-weight: 800; }
+.row.up .vs-line { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.up .vs-line i { font-style: normal; color: var(--t3); font-weight: 600; margin: 0 4px; }
 .star { color: #FFD60A; font-size: 13px; margin-left: 4px; }
 .install { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--s1); font-size: 14px; color: var(--t2); margin-bottom: -12px; }
 .install b { color: var(--text); }
@@ -233,8 +241,8 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
   </div>
   <div class="p-ctrl" id="pCtrl">
     <button class="p-btn resume" id="pResume" hidden></button>
-    <button class="p-btn" data-ctl="play" id="pPlay">일시정지</button>
-    <span class="p-time" id="pTime" aria-label="지금까지 본 시간">0:00</span>
+    <button class="p-btn" data-ctl="play" id="pPlay" hidden>일시정지</button>
+    <span class="p-time" id="pTime" hidden>0:00</span>
     <button class="p-btn" data-ctl="back60" aria-label="1분 뒤로">−1분</button>
     <button class="p-btn" data-ctl="back10" aria-label="10초 뒤로">−10초</button>
     <button class="p-btn" data-ctl="fwd10" aria-label="10초 앞으로">+10초</button>
@@ -272,6 +280,7 @@ const store = {
 };
 
 let data = [];
+let sched = [];   // 앞으로 열릴 경기 (schedule.json)
 let sport = store.get('nospo.sport', 'soccer');
 if (!SPORTS[sport]) sport = 'soccer';
 let league = '전체';
@@ -314,6 +323,7 @@ async function load() {
       const t = new Date(d.updated);
       $('updated').textContent = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} 업데이트`;
     }
+    try { const s = await (await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' })).json(); sched = (s.games || []).map(g => ({ ...g, teams: String(g.teams).normalize('NFC') })); } catch { sched = []; }
     render();
   } catch (e) {
     $('main').innerHTML = `<div class="state"><b>경기 목록을 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 시도해 주세요.<br><button id="retry">다시 시도</button></div>`;
@@ -396,8 +406,16 @@ function render() {
   const md = s => `${Number(s.slice(5, 7))}월 ${Number(s.slice(8))}일`;
   const range = pickDate ? '' : `<div class="range"><div><b>${md(daysAgo(span))} ~ ${md(todayKST())}</b> 경기를 보고 있어요</div></div>`;
   const mine = pickDate ? [] : inSport.filter(isFav).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  // 다가오는 경기: 시작 시각이 지난 경기는 바로 빠짐 (결과는 처음부터 없음)
+  const soon = pickDate ? [] : sched.filter(g => g.sport === sport && Date.parse(g.at) > Date.now() && (league === '전체' || g.league === league))
+    .sort((a, b) => (isFav(b) - isFav(a)) || a.at.localeCompare(b.at)).slice(0, 6).sort((a, b) => a.at.localeCompare(b.at));
+  const soonDay = d => { const n = dayLabel(d).name; return n === '오늘' ? '오늘' : (d === new Date(Date.now() + 864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) ? '내일' : n); };
+  const soonSec = soon.length ? `<section><h2 class="sec-h"><b>다가오는 경기</b><span>한국 시각</span></h2><div class="list">${soon.map(g => {
+    const [a, b = ''] = g.teams.split(' vs ');
+    return `<div class="row up"><div class="when"><b>${soonDay(g.date)}</b><span>${g.time}</span></div><div class="teams"><div class="lg"><span class="si">${SICON[g.sport] || ''}</span>${esc(g.league)}</div><div class="vs-line">${esc(a)}${STAR(a)}${b ? ` <i>vs</i> ${esc(b)}${STAR(b)}` : ''}</div></div></div>`;
+  }).join('')}</div></section>` : '';
   const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
-  $('main').innerHTML = installHtml() + range + bar + favSec + hero + [...days].map(([d, ms]) => {
+  $('main').innerHTML = installHtml() + range + bar + favSec + hero + soonSec + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
     return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.name.includes('월') ? lab.code.slice(6) : lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
   }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
@@ -501,8 +519,7 @@ window.onYouTubeIframeAPIReady = () => { ytReady = true; };
 (() => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
 const IOS = /iP(hone|od)/.test(navigator.userAgent);
 // 아이폰은 사이트 쪽 전체화면이 안 돼서 유튜브 기본 전체화면 버튼을 켬 (폰을 돌리면 가로로 꽉 참)
-// controls:0 → 유튜브 재생바·전체 길이를 숨김 (조작은 위쪽 버튼으로)
-const VARS = { autoplay: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, controls: 0, disablekb: 1, fs: 0, cc_load_policy: 0, hl: 'ko' };
+const VARS = { autoplay: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, fs: IOS ? 1 : 0, cc_load_policy: 0, hl: 'ko' };
 // 유튜브 제목은 재생 시작 직후에만 뜨므로 처음 몇 초만 가림 (영상 속 점수판은 가리지 않음)
 let coverTimer = null;
 function flashCover(ms = 4500) { $('coverTop').classList.add('on'); clearTimeout(coverTimer); coverTimer = setTimeout(() => $('coverTop').classList.remove('on'), ms); }
