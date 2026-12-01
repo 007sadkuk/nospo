@@ -55,7 +55,8 @@ if (process.env.FOOTBALL_DATA_KEY) {
     let n = 0;
     for (const m of j.matches || []) {
       if (!['SCHEDULED', 'TIMED'].includes(m.status)) continue;   // 시작 전 경기만 (점수 칸은 읽지 않음)
-      const league = FD_LEAGUE[m.competition?.code] || m.competition?.name;
+      const league = FD_LEAGUE[m.competition?.code];
+      if (!league) continue;   // 사이트에서 다루지 않는 리그(브라질 등)는 빼기
       const ko = t => FD_TEAM[t?.shortName] || FD_TEAM[t?.name] || t?.shortName || t?.name;
       const before = games.length;
       add('soccer', league, ko(m.homeTeam), ko(m.awayTeam), m.utcDate);
