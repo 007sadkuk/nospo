@@ -24,11 +24,13 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/update.mjs
+      - name: 경기 일정 (실패해도 하이라이트 수집은 계속)
+        run: node scripts/schedule.mjs || true
       - name: 변경 사항 커밋
         run: |
           git config user.name "nospo-bot"
           git config user.email "nospo-bot@users.noreply.github.com"
-          git add data.json
+          git add data.json schedule.json
           git diff --cached --quiet && exit 0
           git commit -m "경기 데이터 자동 업데이트"
           git pull --rebase origin main
