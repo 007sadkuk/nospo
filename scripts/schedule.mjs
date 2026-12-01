@@ -40,6 +40,31 @@ for (const [sport, up, cat, league] of NAVER) {
   } catch (e) { console.log(`${league}(${up}/${cat}) 실패: ${e.message}`); }
 }
 
+// 축구 — football-data.org (무료 키는 깃허브 Secrets의 FOOTBALL_DATA_KEY)
+const FD_LEAGUE = { PL: '프리미어리그', PD: '라리가', BL1: '분데스리가', SA: '세리에A', FL1: '리그1', CL: '챔피언스리그', ELC: 'EFL 챔피언십', DED: '에레디비시', PPL: '프리메이라리가', EC: '유로', WC: '월드컵' };
+// 하이라이트 목록과 같은 한글 이름 (없으면 영어 짧은 이름 그대로)
+const FD_TEAM = { 'Arsenal': '아스날', 'Aston Villa': '아스톤 빌라', 'Bournemouth': '본머스', 'Brentford': '브렌트포드', 'Brighton Hove': '브라이튼', 'Burnley': '번리', 'Chelsea': '첼시', 'Crystal Palace': '크리스탈 팰리스', 'Everton': '에버턴', 'Fulham': '풀럼', 'Leeds United': '리즈', 'Liverpool': '리버풀', 'Man City': '맨시티', 'Man United': '맨유', 'Newcastle': '뉴캐슬', 'Nottingham': '노팅엄', 'Sunderland': '선덜랜드', 'Tottenham': '토트넘', 'West Ham': '웨스트햄', 'Wolverhampton': '울버햄튼', 'Leicester City': '레스터', 'Southampton': '사우샘프턴', 'Ipswich Town': '입스위치', 'Hull City': '헐 시티', 'Birmingham': '버밍엄', 'Swansea': '스완지', 'Derby County': '더비 카운티',
+  'Real Madrid': '레알 마드리드', 'Barça': '바르셀로나', 'Barcelona': '바르셀로나', 'Atleti': 'AT 마드리드', 'Athletic': '빌바오', 'Real Betis': '레알 베티스', 'Villarreal': '비야레알', 'Real Sociedad': '레알 소시에다드', 'Sevilla FC': '세비야', 'Valencia': '발렌시아', 'Getafe': '헤타페', 'Alavés': '알라베스', 'Elche': '엘체', 'Mallorca': '마요르카', 'Celta': '셀타 비고', 'Osasuna': '오사수나', 'Girona': '지로나', 'Rayo Vallecano': '라요 바예카노', 'Espanyol': '에스파뇰', 'Levante': '레반테', 'Real Oviedo': '오비에도',
+  'Bayern': '바이에른 뮌헨', 'Dortmund': '도르트문트', 'RB Leipzig': '라이프치히', 'Leverkusen': '레버쿠젠', 'Frankfurt': '프랑크푸르트', 'Stuttgart': '슈투트가르트', 'Freiburg': '프라이부르크', 'Mainz': '마인츠', 'Union Berlin': '우니온 베를린', 'Augsburg': '아우크스부르크', 'Wolfsburg': '볼프스부르크', "M'gladbach": '묀헨글라트바흐', 'Bremen': '브레멘', 'Hoffenheim': '호펜하임', 'Heidenheim': '하이덴하임', 'St. Pauli': '장크트파울리', 'Hamburger SV': '함부르크', 'Köln': '쾰른', '1. FC Köln': '쾰른', 'Schalke': '샬케',
+  'Inter': '인터 밀란', 'Milan': 'AC 밀란', 'Juventus': '유벤투스', 'Napoli': '나폴리', 'Roma': 'AS 로마', 'Lazio': '라치오', 'Atalanta': '아탈란타', 'Fiorentina': '피오렌티나', 'Bologna': '볼로냐', 'Como 1907': '코모', 'Genoa': '제노아', 'Parma': '파르마', 'Sassuolo': '사수올로', 'Torino': '토리노', 'Udinese': '우디네세', 'Cagliari': '칼리아리', 'Lecce': '레체', 'Verona': '베로나', 'Cremonese': '크레모네세', 'Pisa': '피사',
+  'PSG': 'PSG', 'Marseille': '마르세유', 'Monaco': '모나코', 'Lille': '릴', 'Lyon': '리옹', 'Nice': '니스', 'Lens': '랑스', 'Rennes': '렌', 'Brest': '브레스트', 'Strasbourg': '스트라스부르', 'Nantes': '낭트', 'Toulouse': '툴루즈',
+  'PSV': 'PSV', 'Feyenoord': '페예노르트', 'Ajax': '아약스', 'Porto': '포르투', 'Benfica': '벤피카', 'Sporting CP': '스포르팅', 'Galatasaray': '갈라타사라이', 'Club Brugge': '브뤼헤', 'Celtic': '셀틱', 'Bodø/Glimt': '글림트', 'Slavia Praha': '슬라비아 프라하', 'Olympiacos': '올림피아코스', 'Qarabağ': '카라바흐', 'Copenhagen': '코펜하겐', 'Kairat': '카이라트', 'Pafos': '파포스', 'Union SG': '위니옹 SG' };
+if (process.env.FOOTBALL_DATA_KEY) {
+  try {
+    const j = await get(`https://api.football-data.org/v4/matches?dateFrom=${from}&dateTo=${to}`, { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY });
+    let n = 0;
+    for (const m of j.matches || []) {
+      if (!['SCHEDULED', 'TIMED'].includes(m.status)) continue;   // 시작 전 경기만 (점수 칸은 읽지 않음)
+      const league = FD_LEAGUE[m.competition?.code] || m.competition?.name;
+      const ko = t => FD_TEAM[t?.shortName] || FD_TEAM[t?.name] || t?.shortName || t?.name;
+      const before = games.length;
+      add('soccer', league, ko(m.homeTeam), ko(m.awayTeam), m.utcDate);
+      n += games.length - before;
+    }
+    console.log(`축구: ${(j.matches || []).length}개 중 예정 ${n}`);
+  } catch (e) { console.log('축구 실패: ' + e.message); }
+} else console.log('축구: FOOTBALL_DATA_KEY 없음 — 건너뜀');
+
 // NBA — ESPN 공개 일정, 팀 이름은 하이라이트 목록과 같은 한글로
 const NBA_KO = { ATL: '애틀랜타', BOS: '보스턴', BKN: '브루클린', CHA: '샬럿', CHI: '시카고', CLE: '클리블랜드', DAL: '댈러스', DEN: '덴버', DET: '디트로이트', GS: '골든스테이트', GSW: '골든스테이트', HOU: '휴스턴', IND: '인디애나', LAC: 'LA 클리퍼스', LAL: 'LA 레이커스', MEM: '멤피스', MIA: '마이애미', MIL: '밀워키', MIN: '미네소타', NO: '뉴올리언스', NOP: '뉴올리언스', NY: '뉴욕', NYK: '뉴욕', OKC: '오클라호마시티', ORL: '올랜도', PHI: '필라델피아', PHX: '피닉스', POR: '포틀랜드', SAC: '새크라멘토', SA: '샌안토니오', SAS: '샌안토니오', TOR: '토론토', UTAH: '유타', UTA: '유타', WSH: '워싱턴', WAS: '워싱턴' };
 try {
