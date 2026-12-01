@@ -181,6 +181,22 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
 .shield p { color: var(--t2); font-size: 14px; }
 .p-foot { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); min-height: 64px; }
 .p-note { color: var(--t2); font-size: 14px; }
+.ad { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--s1); border: 1px solid var(--hair); color: var(--t2); font-size: 13.5px; line-height: 1.4; text-decoration: none; }
+.ad b { display: block; color: var(--text); font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+.ad .tag { flex-shrink: 0; align-self: flex-start; font-size: 10.5px; font-weight: 700; color: var(--t3); border: 1px solid var(--hair); border-radius: 6px; padding: 1px 6px; }
+.ad .num { margin-left: auto; flex-shrink: 0; font-size: 22px; font-weight: 900; color: #FFD60A; font-variant-numeric: tabular-nums; }
+.ad.siume .num { font-size: 13px; color: var(--text); font-weight: 700; }
+.foot-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.foot-links a { height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--s2); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+/* 넓은 PC 화면: 좌우 빈 곳에 세로 배너 */
+.rail { display: none; }
+@media (min-width: 1480px) {
+  .rail { display: flex; flex-direction: column; gap: 12px; position: fixed; top: 140px; width: 170px; z-index: 5; }
+  .rail.l { left: calc(50% - 540px - 194px); } .rail.r { right: calc(50% - 540px - 194px); }
+  .rail .ad { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
+  .rail .ad .num { margin: 6px 0 0; }
+  .in-list-ad { display: none; }
+}
 .p-time[hidden] { display: none; }
 .p-time { flex-shrink: 0; align-self: center; padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--t2); font-variant-numeric: tabular-nums; }
 .p-btn.resume { background: #30D158; color: #000; }
@@ -222,6 +238,8 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
     </nav>
   </div>
 </header>
+<aside class="rail l" id="railL" aria-label="공익 광고"></aside>
+<aside class="rail r" id="railR" aria-label="배너"></aside>
 <div class="wrap">
   <div class="tools">
     <label class="cal" id="calBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="calText">날짜</span><input type="date" id="calInput" aria-label="날짜로 경기 찾기"></label>
@@ -280,6 +298,12 @@ const store = {
 };
 
 let data = [];
+// 문의·배너 (영상 재생 화면에는 넣지 않음)
+const MAIL = 'uvwxyz@kakao.com';
+const CONTACT = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 건의] ')}`;
+const CONTACT_BIZ = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 협업 문의] ')}`;
+const AD_PUBLIC = `<a class="ad" href="https://www.kcgp.or.kr" target="_blank" rel="noopener"><span class="tag">공익</span><span><b>불법 스포츠 도박, 한 번이 중독이 됩니다</b>혼자 끊기 어렵다면 24시간 무료 상담</span><span class="num">☎ 1336</span></a>`;
+const AD_SIUME = `<a class="ad siume" href="https://www.siume.co.kr" target="_blank" rel="noopener"><span class="tag">운영사</span><span><b>시우미 siume</b>노스포를 만드는 브랜드</span><span class="num">둘러보기 →</span></a>`;
 let sched = [];   // 앞으로 열릴 경기 (schedule.json)
 let sport = store.get('nospo.sport', 'soccer');
 if (!SPORTS[sport]) sport = 'soccer';
@@ -415,10 +439,10 @@ function render() {
     return `<div class="row up"><div class="when"><b>${soonDay(g.date)}</b><span>${g.time}</span></div><div class="teams"><div class="lg"><span class="si">${SICON[g.sport] || ''}</span>${esc(g.league)}</div><div class="vs-line">${esc(a)}${STAR(a)}${b ? ` <i>vs</i> ${esc(b)}${STAR(b)}` : ''}</div></div></div>`;
   }).join('')}</div></section>` : '';
   const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
-  $('main').innerHTML = installHtml() + range + bar + favSec + hero + soonSec + [...days].map(([d, ms]) => {
+  $('main').innerHTML = installHtml() + range + bar + favSec + hero + `<div class="in-list-ad">${AD_PUBLIC}</div>` + soonSec + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
     return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.name.includes('월') ? lab.code.slice(6) : lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
-  }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
+  }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}">건의하기</a><a href="${CONTACT_BIZ}">협업 문의</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
 }
 const SEEN = m => m.videos.some(v => watched.has(v.id)) ? '<span class="seen">시청함</span>' : '';
 function extras(m, cls = 'sub') {
@@ -690,6 +714,8 @@ document.addEventListener('click', async e => {
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+$('railL').innerHTML = AD_PUBLIC;
+$('railR').innerHTML = AD_SIUME + `<div class="foot-links" style="flex-direction:column"><a href="${CONTACT}">건의하기</a><a href="${CONTACT_BIZ}">협업 문의</a></div>`;
 load();
 setInterval(() => { if (!$('player').classList.contains('on')) load(); }, 10 * 60 * 1000);
 </script>
