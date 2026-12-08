@@ -111,7 +111,7 @@ function parseTeams(title) {
     .replace(/ㅣ.*$/, ' ')
     .replace(/\d+\s*[-:]\s*\d+/g, ' ')
     .replace(/(^|\s)\d+R(?=\s|$)/g, ' ')
-    .replace(/(^|\s)(플레이오프|준플레이오프|와일드카드|\d+차전|준결승|결승전?|8강|4강|16강)(?=\s|$)/g, ' ')
+    .replace(/(^|\s)(플레이오프|준플레이오프|준?PO|승강\s*PO|와일드카드|\d+차전|준결승|결승전?|8강|4강|16강)(?=\s|$)/g, ' ')
     .replace(/(^|\s)\d+라운드(?=\s|$)/g, ' ')
     .replace(/(^|\s)게임\s*\d+/g, ' ')
     .replace(/\d+\s*분/g, ' ')
@@ -123,6 +123,8 @@ function parseTeams(title) {
   const B = clean(b).split(' ').slice(0, 4).join(' ');
   return A && B ? { a: A, b: B } : null;
 }
+// 팀 이름 앞에 붙은 단계 표시(PO, 준PO, 승강PO) 떼기
+function stripStage(t) { return String(t || '').replace(/^(준?PO|승강\s*PO|플레이오프|준플레이오프)\s+/, '').trim(); }
 function videoKind(title) {
   const g = title.match(/게임\s*(\d+)/);
   if (g) return { kind: 'game', n: Number(g[1]), label: `게임 ${g[1]}` };
@@ -236,6 +238,14 @@ if (old.v === VERSION) {
     if (m.manual || !m.date || m.date < cutoff) continue;
     if ((m.videos || []).some(v => seen.has(v.id))) continue;
     if (!sources.some(src => src.sport === m.sport)) continue;
+    m.teams = m.teams.split(' vs ').map(stripStage).join(' vs ');   // 예전에 'PO 서울E'처럼 저장된 이름 정리
+    // 같은 경기 카드가 이미 있으면 새로 만들지 않고 영상만 합침
+    const same = matches.find(x => x.sport === m.sport && x.teams === m.teams && Math.abs(Date.parse(x.date) - Date.parse(m.date)) <= 864e5);
+    if (same) {
+      for (const v of m.videos || []) if (!same.videos.some(w => w.kind === v.kind && w.n === v.n)) same.videos.push(v);
+      (m.videos || []).forEach(v => seen.add(v.id));
+      continue;
+    }
     matches.push(m);
     (m.videos || []).forEach(v => seen.add(v.id));
   }
