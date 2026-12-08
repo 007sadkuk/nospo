@@ -219,6 +219,62 @@ main { padding-block: 20px 64px; display: flex; flex-direction: column; gap: 36p
 .install b { color: var(--text); }
 .install .go-i { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; font-size: 13px; flex-shrink: 0; }
 .install .x { width: 28px; height: 28px; color: var(--t3); font-size: 18px; flex-shrink: 0; }
+/* E안 — 색 띠 리스트: 밝은 회색 바탕, 경기마다 차분한 색 띠, 큰 날짜 숫자 */
+:root { --bg:#E9E9E6; --s1:#F6F6F3; --s2:#FFFFFF; --s3:#DADAD5; --hair:rgba(0,0,0,.08); --text:#141414; --t2:#4D4D4A; --t3:#8C8C87; color-scheme: light; }
+body { background: var(--bg); }
+.top { background: var(--bg); backdrop-filter: none; }
+.top::after { display: none; }
+.wordmark { font-size: 24px; font-weight: 800; letter-spacing: -.05em; }
+.wordmark i { color: var(--t3); }
+.updated::before { background: #141414; }
+.tagline { display: none; }
+.tabs { gap: 8px; padding-bottom: 10px; }
+.tab { height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(0,0,0,.22); color: var(--text); font-size: 15px; font-weight: 600; }
+.tab[aria-selected="true"] { background: #141414; color: #fff; border-color: #141414; }
+.tab[aria-selected="true"]::after { display: none; }
+.tab .n { color: inherit; opacity: .5; }
+.search, .cal { background: var(--s2); }
+.chip { border: 1.5px solid rgba(0,0,0,.14); color: var(--t2); }
+.chip[aria-pressed="true"] { background: #141414; color: #fff; border-color: #141414; }
+.range { background: transparent; padding: 0; }
+/* 큰 날짜: '12.08 TUE'를 크게, '오늘'은 작게 위로 */
+.sec-h { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 12px; }
+.sec-h b { font-size: 15px; font-weight: 600; color: var(--t2); letter-spacing: -.01em; }
+.sec-h span { font-size: 52px; font-weight: 500; color: var(--text); letter-spacing: -.05em; line-height: 1; }
+.sec-h span.sub { font-size: 13px; font-weight: 500; color: var(--t3); letter-spacing: 0; }
+.sec-h:has(span.sub) b, .sec-h:not(:has(span)) b { font-size: 26px; font-weight: 800; color: var(--text); }
+/* 경기 = 색 띠 */
+.list { background: transparent; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; gap: 0; }
+@media (min-width:760px){ .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; } .list .row:nth-child(odd){ border-right:0; } }
+.row { border-top: 0 !important; padding: 18px 18px; border-radius: 0; --band:#E3B96C; background: var(--band); color: #1A1712; }
+.row:nth-child(5n+2) { --band:#BFB0CF; } .row:nth-child(5n+3) { --band:#D3A1A8; } .row:nth-child(5n+4) { --band:#9FC9C5; } .row:nth-child(5n) { --band:#B9C79A; }
+@media (hover: hover) { .row:hover { background: color-mix(in srgb, var(--band) 88%, #000); } }
+.row .lg { color: rgba(0,0,0,.55); }
+.row .lg .si { color: rgba(0,0,0,.55); }
+.row .tm { font-size: 24px; font-weight: 800; letter-spacing: -.045em; gap: 0; line-height: 1.1; }
+.row .tm .tb { display: none; }
+.row .teams { gap: 4px; }
+.row .go { background: #141414; color: #fff; width: 46px; height: 46px; }
+.row .mini { background: rgba(0,0,0,.12); color: #1A1712; }
+.seen { color: #1A1712; background: rgba(255,255,255,.5); padding: 1px 6px; border-radius: 6px; }
+.kr { background: rgba(255,255,255,.55); color: #1A1712; }
+/* 다가오는 경기는 흰 띠 */
+.row.up { background: var(--s2); }
+.row.up .when span { font-size: 26px; font-weight: 500; letter-spacing: -.04em; }
+.row.up .vs-line { font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
+/* 대표 경기 */
+.hero { background: #141414; color: #fff; border-radius: 22px; }
+.hero::before { background: none; }
+.hero .meta .new { background: #E3B96C; color: #141414; border-radius: 999px; padding: 3px 9px; }
+.tb, .tb.xl { border-radius: 50%; background: var(--t); box-shadow: none; text-shadow: none; }
+.side .nm { font-size: 26px; font-weight: 800; letter-spacing: -.045em; }
+.vsbox .q { font-size: 22px; font-weight: 500; color: rgba(255,255,255,.4); }
+.btn { border-radius: 999px; }
+.btn.primary { background: #fff; color: #141414; }
+.ad { background: var(--s2); border: 0; border-radius: 22px; }
+.ad .num { color: #141414; }
+.moreall, .foot-links a { background: var(--s2); border: 1.5px solid rgba(0,0,0,.1); }
+.star { color: #141414; }
 </style>
 </head>
 <body>
@@ -434,14 +490,14 @@ function render() {
   const soon = pickDate ? [] : sched.filter(g => g.sport === sport && Date.parse(g.at) > Date.now() && (league === '전체' || g.league === league))
     .sort((a, b) => (isFav(b) - isFav(a)) || a.at.localeCompare(b.at)).slice(0, 6).sort((a, b) => a.at.localeCompare(b.at));
   const soonDay = d => { const n = dayLabel(d).name; return n === '오늘' ? '오늘' : (d === new Date(Date.now() + 864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) ? '내일' : n); };
-  const soonSec = soon.length ? `<section><h2 class="sec-h"><b>다가오는 경기</b><span>한국 시각</span></h2><div class="list">${soon.map(g => {
+  const soonSec = soon.length ? `<section><h2 class="sec-h"><b>다가오는 경기</b><span class="sub">한국 시각</span></h2><div class="list">${soon.map(g => {
     const [a, b = ''] = g.teams.split(' vs ');
     return `<div class="row up"><div class="when"><b>${soonDay(g.date)}</b><span>${g.time}</span></div><div class="teams"><div class="lg"><span class="si">${SICON[g.sport] || ''}</span>${esc(g.league)}</div><div class="vs-line">${esc(a)}${STAR(a)}${b ? ` <i>vs</i> ${esc(b)}${STAR(b)}` : ''}</div></div></div>`;
   }).join('')}</div></section>` : '';
   const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
   $('main').innerHTML = installHtml() + range + bar + favSec + hero + `<div class="in-list-ad">${AD_PUBLIC}</div>` + soonSec + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
-    return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.name.includes('월') ? lab.code.slice(6) : lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
+    return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
   }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}">건의하기</a><a href="${CONTACT_BIZ}">협업 문의</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
 }
 const SEEN = m => m.videos.some(v => watched.has(v.id)) ? '<span class="seen">시청함</span>' : '';
