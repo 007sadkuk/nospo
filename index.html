@@ -303,7 +303,7 @@ const MAIL = 'uvwxyz@kakao.com';
 const CONTACT = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 건의] ')}`;
 const CONTACT_BIZ = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 협업 문의] ')}`;
 const AD_PUBLIC = `<a class="ad" href="https://www.kcgp.or.kr" target="_blank" rel="noopener"><span class="tag">공익</span><span><b>불법 스포츠 도박, 한 번이 중독이 됩니다</b>혼자 끊기 어렵다면 24시간 무료 상담</span><span class="num">☎ 1336</span></a>`;
-const AD_SIUME = `<a class="ad siume" href="https://www.siume.co.kr" target="_blank" rel="noopener"><span class="tag">운영사</span><span><b>시우미 siume</b>노스포를 만드는 브랜드</span><span class="num">둘러보기 →</span></a>`;
+const AD_SIUME = `<a class="ad siume" href="https://www.siume.co.kr" target="_blank" rel="noopener"><span class="tag">광고</span><span><b>시우미 siume</b>반려동물 전용 세탁세제</span><span class="num">둘러보기</span></a>`;
 let sched = [];   // 앞으로 열릴 경기 (schedule.json)
 let sport = store.get('nospo.sport', 'soccer');
 if (!SPORTS[sport]) sport = 'soccer';
@@ -327,7 +327,7 @@ const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.
 // ── 데이터 ──
 function normalize(m) {
   // 일부 채널 제목은 한글 자모가 풀어진 형태라 검색이 안 됨 → 표준 형태로 맞춤
-  m.teams = String(m.teams || '').normalize('NFC');
+  m.teams = String(m.teams || '').normalize('NFC').split(' vs ').map(t => t.replace(/^(준?PO|승강\s*PO)\s+/, '').trim()).join(' vs ');   // 'PO 서울E' → '서울E'
   m.league = String(m.league || '').normalize('NFC');
   if (!m.videos) {   // 예전 형식(highlight 필드)도 읽기
     const id = u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [])[1];
