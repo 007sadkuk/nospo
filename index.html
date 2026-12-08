@@ -275,6 +275,23 @@ body { background: var(--bg); }
 .ad .num { color: #141414; }
 .moreall, .foot-links a { background: var(--s2); border: 1.5px solid rgba(0,0,0,.1); }
 .star { color: #141414; }
+/* 대표 경기도 목록과 같은 색 띠로 (동그라미 배지 없이) */
+.hero { background: #E3B96C; color: #1A1712; }
+.hero .tb { display: none; }
+.hero .meta { color: rgba(0,0,0,.55); }
+.hero .meta .new { background: #141414; color: #fff; }
+.hero .meta .si { color: rgba(0,0,0,.55) !important; }
+.matchup { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.side { flex-direction: row; gap: 0; }
+.side .nm { font-size: 34px; line-height: 1.08; letter-spacing: -.05em; }
+.vsbox { display: none; }
+.hero-in > .left { gap: 14px; }
+.btn.primary { background: #141414; color: #fff; }
+.btn.ghost { background: rgba(0,0,0,.12); color: #1A1712; }
+/* 다가오는 경기: 아직 안 한 경기라 회색 글씨 */
+.row.up, .row.up .vs-line, .row.up .when span { color: #8C8C87; }
+.row.up .when b, .row.up .lg { color: #A9A9A4; }
+.row.up .vs-line i { color: #B8B8B3; }
 </style>
 </head>
 <body>
