@@ -1,5 +1,5 @@
 // 노스포 경기 일정 — 앞으로 열릴 경기만 모은다. 점수·결과는 아예 읽지도 저장하지도 않는다.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 
 const DAYS = 7;
 const now = Date.now();
@@ -7,10 +7,10 @@ const kst = d => new Date(new Date(d).getTime() + 9 * 3600e3).toISOString();   /
 const ymd = t => kst(t).slice(0, 10);
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' };
 const games = [];
-const add = (sport, league, a, b, at) => {
+const add = (sport, league, a, b, at, venue) => {
   const t = Date.parse(at);
   if (!a || !t || t < now || t > now + DAYS * 864e5) return;   // 이미 시작한 경기는 버림
-  games.push({ sport, league, teams: b ? `${a} vs ${b}` : a, at: new Date(t).toISOString(), date: ymd(t), time: kst(t).slice(11, 16) });
+  games.push({ sport, league, teams: b ? `${a} vs ${b}` : a, at: new Date(t).toISOString(), date: ymd(t), time: kst(t).slice(11, 16), ...(venue ? { venue } : {}) });
 };
 async function get(url, headers = {}) {
   const r = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(15000) });   // 오래 걸리면 포기
@@ -59,7 +59,7 @@ if (process.env.FOOTBALL_DATA_KEY) {
       if (!league) continue;   // 사이트에서 다루지 않는 리그(브라질 등)는 빼기
       const ko = t => FD_TEAM[t?.shortName] || FD_TEAM[t?.name] || t?.shortName || t?.name;
       const before = games.length;
-      add('soccer', league, ko(m.homeTeam), ko(m.awayTeam), m.utcDate);
+      add('soccer', league, ko(m.homeTeam), ko(m.awayTeam), m.utcDate, m.venue);
       n += games.length - before;
     }
     console.log(`축구: ${(j.matches || []).length}개 중 예정 ${n}`);
@@ -80,7 +80,7 @@ try {
       const home = c.find(x => x.homeAway === 'home')?.team, away = c.find(x => x.homeAway === 'away')?.team;
       const ko = t => NBA_KO[t?.abbreviation] || t?.shortDisplayName;
       const before = games.length;
-      add('basketball', 'NBA', ko(away), ko(home), ev.date);
+      add('basketball', 'NBA', ko(away), ko(home), ev.date, ev.competitions?.[0]?.venue?.fullName);
       n += games.length - before;
     }
   }
@@ -97,11 +97,15 @@ try {
     const league = String(ev.name || 'UFC').split(':')[0].trim();
     const main = String(ev.name || '').split(':')[1]?.trim() || ev.shortName;
     const before = games.length;
-    add('ufc', league, main, '', ev.date);
+    add('ufc', league, main, '', ev.date, ev.competitions?.[0]?.venue?.fullName);
     n += games.length - before;
   }
   console.log(`UFC: ${(j.events || []).length}개 중 예정 ${n}`);
 } catch (e) { console.log('UFC 실패: ' + e.message); }
+
+// 이미 시작한 경기도 30일 동안 남겨 둠 → 하이라이트에 '몇 시 경기·어디서'를 붙이는 데 씀 (점수는 원래 없음)
+const prev = existsSync('schedule.json') ? (JSON.parse(readFileSync('schedule.json', 'utf8')).games || []) : [];
+for (const g of prev) { const t = Date.parse(g.at); if (t < now && t > now - 30 * 864e5) games.push(g); }
 
 // 같은 경기 중복 제거
 const seen = new Set();
