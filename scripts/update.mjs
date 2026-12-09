@@ -35,10 +35,11 @@ function lockups(data) {
       const t = md?.title?.content;
       const rows = (md?.metadata?.contentMetadataViewModel?.metadataRows || [])
         .flatMap(r => (r.metadataParts || []).map(p => p.text?.content || '')).join(' ');
-      if (t) out.push({ id: v.contentId, title: t, ago: rows });
+      const len = JSON.stringify(v.contentImage || {}).match(/"text":"(\d{1,2}(?::\d{2}){1,2})"/)?.[1];   // 썸네일 위 영상 길이
+      if (t) out.push({ id: v.contentId, title: t, ago: rows, ...(len ? { len } : {}) });
     }
-    if (k === 'playlistVideoRenderer' && v?.videoId) out.push({ id: v.videoId, title: v.title?.runs?.[0]?.text || '' });
-    if (k === 'videoRenderer' && v?.videoId) out.push({ id: v.videoId, title: v.title?.runs?.[0]?.text || '', ago: v.publishedTimeText?.simpleText || '', owner: v.ownerText?.runs?.[0]?.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl || '' });
+    if (k === 'playlistVideoRenderer' && v?.videoId) out.push({ id: v.videoId, title: v.title?.runs?.[0]?.text || '', ...(v.lengthText?.simpleText ? { len: v.lengthText.simpleText } : {}) });
+    if (k === 'videoRenderer' && v?.videoId) out.push({ id: v.videoId, title: v.title?.runs?.[0]?.text || '', ago: v.publishedTimeText?.simpleText || '', owner: v.ownerText?.runs?.[0]?.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl || '', ...(v.lengthText?.simpleText ? { len: v.lengthText.simpleText } : {}) });
     return v;
   });
   return out;
@@ -213,6 +214,8 @@ console.log(`날짜 조회 ${need.length}개 · 대략 날짜 ${fallback}개`);
 // 같은 경기(같은 종목·팀, 날짜 하루 이내)의 영상들을 한 카드로 묶음
 const cutoff = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
 const matches = [];
+// 영상 길이: 이번에 본 목록 + 예전 데이터
+const LENS = new Map([...(old.matches || []).flatMap(m => (m.videos || []).filter(v => v.len).map(v => [v.id, v.len])), ...found.filter(f => f.len).map(f => [f.id, f.len])]);
 const seen = new Set(readJson('manual.json', []).flatMap(m => (m.videos || []).map(v => v.id)));   // 직접 넣은 경기와 겹치지 않게
 for (const f of found.sort((x, y) => (dateCache[y.id] || '').localeCompare(dateCache[x.id] || ''))) {
   const date = dateCache[f.id];
@@ -230,7 +233,8 @@ for (const f of found.sort((x, y) => (dateCache[y.id] || '').localeCompare(dateC
   if (date < m.date) m.date = date;
   if (!m.time && f.at) m.time = new Date(f.at).toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' });
   if (m.videos.some(v => v.kind === f.kind && v.n === f.n)) continue;
-  m.videos.push({ id: f.id, kind: f.kind, label: f.label, ...(f.n ? { n: f.n } : {}) });
+  const len = LENS.get(f.id);
+  m.videos.push({ id: f.id, kind: f.kind, label: f.label, ...(f.n ? { n: f.n } : {}), ...(len ? { len } : {}) });
 }
 // 이번에 목록에서 안 보인 예전 경기도 그대로 보관 (채널 목록은 최신 영상만 보여주기 때문)
 if (old.v === VERSION) {
