@@ -268,7 +268,10 @@ for (const m of matches) {
     if (c.date && Math.abs(Date.parse(c.date) - Date.parse(m.date)) > 3 * 864e5) continue;
     c.names.forEach(n => names.add(n));
   }
-  if (names.size) m.kr = [...names];
+  // 국내 리그는 전부 한국 선수라 표시 안 함 / 이적한 선수는 지금 팀 경기에만
+  const CLUB = { '손흥민': /LAFC|로스앤젤레스|LA FC/ };
+  const list = /K리그|KBO|KBL|WKBL|LCK/.test(m.league) ? [] : [...names].filter(n => !CLUB[n] || CLUB[n].test(m.teams));
+  if (list.length) m.kr = list; else delete m.kr;
 }
 console.log(`한국 선수 표시: ${matches.filter(m => m.kr).length}경기`);
 
