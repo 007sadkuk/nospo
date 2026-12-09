@@ -9,7 +9,7 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKi
 const games = [];
 const add = (sport, league, a, b, at, venue) => {
   const t = Date.parse(at);
-  if (!a || !t || t < now || t > now + DAYS * 864e5) return;   // 이미 시작한 경기는 버림
+  if (!a || !t || t < now - 30 * 864e5 || t > now + DAYS * 864e5) return;   // 지난 30일 ~ 앞으로 7일 (지난 경기는 시각·장소만 씀)
   games.push({ sport, league, teams: b ? `${a} vs ${b}` : a, at: new Date(t).toISOString(), date: ymd(t), time: kst(t).slice(11, 16), ...(venue ? { venue } : {}) });
 };
 async function get(url, headers = {}) {
@@ -51,10 +51,14 @@ const FD_TEAM = { 'Arsenal': '아스날', 'Aston Villa': '아스톤 빌라', 'Bo
   'PSV': 'PSV', 'Feyenoord': '페예노르트', 'Ajax': '아약스', 'Porto': '포르투', 'Benfica': '벤피카', 'Sporting CP': '스포르팅', 'Galatasaray': '갈라타사라이', 'Club Brugge': '브뤼헤', 'Celtic': '셀틱', 'Bodø/Glimt': '글림트', 'Slavia Praha': '슬라비아 프라하', 'Olympiacos': '올림피아코스', 'Qarabağ': '카라바흐', 'Copenhagen': '코펜하겐', 'Kairat': '카이라트', 'Pafos': '파포스', 'Union SG': '위니옹 SG' };
 if (process.env.FOOTBALL_DATA_KEY) {
   try {
-    const j = await get(`https://api.football-data.org/v4/matches?dateFrom=${from}&dateTo=${to}`, { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY });
+    const j = { matches: [] };   // 무료 키는 한 번에 10일까지만 → 지난 9일, 앞으로 7일 두 번 나눠서
+    for (const [f, t2] of [[ymd(now - 9 * 864e5), ymd(now)], [from, to]]) {
+      const r = await get(`https://api.football-data.org/v4/matches?dateFrom=${f}&dateTo=${t2}`, { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY });
+      j.matches.push(...(r.matches || []));
+    }
     let n = 0;
     for (const m of j.matches || []) {
-      if (!['SCHEDULED', 'TIMED'].includes(m.status)) continue;   // 시작 전 경기만 (점수 칸은 읽지 않음)
+      if (['POSTPONED', 'CANCELLED', 'SUSPENDED'].includes(m.status)) continue;   // 점수 칸은 읽지 않음
       const league = FD_LEAGUE[m.competition?.code];
       if (!league) continue;   // 사이트에서 다루지 않는 리그(브라질 등)는 빼기
       const ko = t => FD_TEAM[t?.shortName] || FD_TEAM[t?.name] || t?.shortName || t?.name;
@@ -70,12 +74,11 @@ if (process.env.FOOTBALL_DATA_KEY) {
 const NBA_KO = { ATL: '애틀랜타', BOS: '보스턴', BKN: '브루클린', CHA: '샬럿', CHI: '시카고', CLE: '클리블랜드', DAL: '댈러스', DEN: '덴버', DET: '디트로이트', GS: '골든스테이트', GSW: '골든스테이트', HOU: '휴스턴', IND: '인디애나', LAC: 'LA 클리퍼스', LAL: 'LA 레이커스', MEM: '멤피스', MIA: '마이애미', MIL: '밀워키', MIN: '미네소타', NO: '뉴올리언스', NOP: '뉴올리언스', NY: '뉴욕', NYK: '뉴욕', OKC: '오클라호마시티', ORL: '올랜도', PHI: '필라델피아', PHX: '피닉스', POR: '포틀랜드', SAC: '새크라멘토', SA: '샌안토니오', SAS: '샌안토니오', TOR: '토론토', UTAH: '유타', UTA: '유타', WSH: '워싱턴', WAS: '워싱턴' };
 try {
   let n = 0, all = 0;
-  for (let i = 0; i <= DAYS; i++) {
+  for (let i = -7; i <= DAYS; i++) {
     const day = new Date(now + i * 864e5).toISOString().slice(0, 10).replaceAll('-', '');   // ESPN은 미국 날짜 기준
     const j = await get(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${day}`);
     for (const ev of j.events || []) {
       all++;
-      if (ev.status?.type?.state !== 'pre') continue;
       const c = ev.competitions?.[0]?.competitors || [];
       const home = c.find(x => x.homeAway === 'home')?.team, away = c.find(x => x.homeAway === 'away')?.team;
       const ko = t => NBA_KO[t?.abbreviation] || t?.shortDisplayName;
@@ -90,10 +93,9 @@ try {
 // UFC — ESPN 공개 일정 (대회 이름과 메인 이벤트)
 try {
   const d = t => ymd(t).replaceAll('-', '');
-  const j = await get(`https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=${d(now)}-${d(now + DAYS * 864e5)}`);
+  const j = await get(`https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=${d(now - 30 * 864e5)}-${d(now + DAYS * 864e5)}`);
   let n = 0;
   for (const ev of j.events || []) {
-    if (ev.status?.type?.state && ev.status.type.state !== 'pre') continue;
     const league = String(ev.name || 'UFC').split(':')[0].trim();
     const main = String(ev.name || '').split(':')[1]?.trim() || ev.shortName;
     const before = games.length;
