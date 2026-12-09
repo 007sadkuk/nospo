@@ -533,7 +533,7 @@ function heroHtml(m) {
   return `<section><h2 class="sec-h"><b>방금 올라온 경기</b></h2><article class="hero" style="--ta:${A.color};--tb:${B.color}">
     <div class="hero-in">
       <div class="left">
-        <div class="meta"><span class="new">NEW</span><span class="si" style="color:#fff">${SICON[m.sport] || ''}</span>${esc(m.league)} · ${dayLabel(m.date).name}${m.time ? ' ' + m.time : ''} ${KRB(m)} ${SEEN(m)}</div>
+        <div class="meta"><span class="new">NEW</span><span class="si" style="color:#fff">${SICON[m.sport] || ''}</span>${esc(m.league)}${TIME(m) || ' · ' + dayLabel(m.date).name} ${KRB(m)} ${SEEN(m)}</div>
         <div class="matchup">
           <div class="side">${badge(a, 'xl')}<span class="nm">${esc(a)}${STAR(a)}</span></div>
           <div class="vsbox"><span class="q">VS</span></div>
@@ -553,7 +553,21 @@ const KRB = m => m.kr?.length ? `<span class="kr" title="한국 선수 출전">�
 // 종목 아이콘 (탭에 있는 것과 같은 그림)
 const SICON = Object.fromEntries([...document.querySelectorAll('.tab')].map(t => [t.dataset.sport, t.querySelector('.ti')?.innerHTML || '']));
 // 영상이 올라온 시각 (경기 시작 시각이 아니라 하이라이트가 올라온 시각)
-const TIME = m => m.time ? ` · <span title="하이라이트가 올라온 시각">${m.time} 업로드</span>` : '';
+// 경기 시각·장소: 일정에 남아 있는 같은 경기에서 찾음 (업로드 시각은 안 보여줌)
+const nm = s => String(s || '').normalize('NFC').replace(/[\s.\-'·]/g, '').toLowerCase();
+const same = (x, y) => { x = nm(x); y = nm(y); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+function kickoff(m) {
+  if (m._ko !== undefined) return m._ko;
+  const [a, b = ''] = m.teams.split(' vs ');
+  const day = Date.parse(m.date);
+  const g = sched.find(g => g.sport === m.sport && Date.parse(g.at) < Date.now() && Math.abs(Date.parse(g.date) - day) <= 2 * 864e5 && (() => {
+    const [c, d = ''] = g.teams.split(' vs ');
+    return (same(a, c) && same(b, d)) || (same(a, d) && same(b, c));
+  })());
+  return (m._ko = g || null);
+}
+const KO = g => `${Number(g.date.slice(5, 7))}.${Number(g.date.slice(8))} ${g.time} 경기`;
+const TIME = m => { const g = kickoff(m); return g ? ` · <span>${KO(g)}</span>${g.venue ? ` · <span>${esc(g.venue)}</span>` : ''}` : ''; };
 function renderSearch(q) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
   $('leagues').innerHTML = '';
