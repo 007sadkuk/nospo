@@ -541,19 +541,18 @@ function render() {
     return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
   }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}" data-c="건의">건의하기</a><a href="${CONTACT_BIZ}" data-c="협업 문의">협업 문의</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
 }
-const SEEN = m => m.videos.some(v => watched.has(v.id)) ? '<span class="seen">시청함</span>' : '';
+const SEEN = () => '';   // '시청함' 표시는 안 씀
 // 영상 이름 + 길이 (예: 하이라이트 3분, 풀 하이라이트 12분)
 const MIN = len => { const p = String(len || '').split(':').map(Number); if (p.some(isNaN) || p.length < 2) return 0; const s = p.reduce((a, x) => a * 60 + x, 0); return Math.max(1, Math.round(s / 60)); };
 const VL = v => { const n = MIN(v.len); return n ? `${v.label} ${n >= 60 ? Math.floor(n / 60) + '시간 ' + (n % 60 ? n % 60 + '분' : '') : n + '분'}`.trim() : v.label; };
-function extras(m, cls = 'sub') {
-  const full = m.videos.find(v => v.kind === 'full' && v !== mainOf(m));
+// 영상 종류는 세 가지 이름만: 하이라이트 / 풀 하이라이트 / 풀영상
+const KL = v => ({ main: '하이라이트', full: '풀 하이라이트', vod: '풀영상' })[v.kind] || v.label;
+// 있는 종류만 버튼으로 (하나면 하나, 둘이면 둘). withMain=false면 대표 버튼과 겹치는 첫 영상은 빼고
+function extras(m, cls = 'sub', withMain = true) {
+  const kinds = ['main', 'full', 'vod'].map(k => m.videos.find(v => v.kind === k)).filter(Boolean);
   const games = mainOf(m).kind !== 'game' && m.videos.some(v => v.kind === 'game' && v.n === 1);
-  const vod = m.videos.find(v => v.kind === 'vod' && v !== mainOf(m));
-  // 영상이 여러 개면 짧은 하이라이트도 이름·길이를 붙여 따로 보여줌 (재생 = 어떤 영상인지 헷갈리지 않게)
-  const main = mainOf(m);
-  return ((full || vod) && main.kind !== 'game' ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${main.id}">▶ ${esc(VL(main))}</button>` : '')
-    + (full ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${full.id}">${esc(VL(full))}</button>` : '')
-    + (vod ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${vod.id}">${esc(VL(vod))}</button>` : '')
+  const list = kinds.length > 1 ? (withMain ? kinds : kinds.filter(v => v !== mainOf(m))) : [];
+  return list.map(v => `<button class="${cls}" data-play="${esc(m.id)}" data-v="${v.id}">${KL(v)}</button>`).join('')
     + (games ? `<button class="${cls}" data-play="${esc(m.id)}" data-game="1">게임별</button>` : '');
 }
 const LOCK_SM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
@@ -571,8 +570,8 @@ function heroHtml(m) {
         </div>
       </div>
       <div class="cta">
-        <button class="btn primary" ${playAttr(m)}>${PLAY_ICON}${mainOf(m).kind === 'vod' ? '풀영상 보기' : m.sport === 'ufc' ? '경기 보기' : esc(VL(mainOf(m))) + ' 보기'}</button>
-        ${extras(m, 'btn ghost')}
+        <button class="btn primary" ${playAttr(m)}>${PLAY_ICON}${KL(mainOf(m))}</button>
+        ${extras(m, 'btn ghost', false)}
       </div>
     </div>
   </article></section>`;
@@ -759,7 +758,7 @@ function openVideo(m, v) {
   current = { match: m, v, n: null };
   show(m, m.teams);
   const opts = m.videos.filter(x => x.kind !== 'game');
-  $('pFoot').innerHTML = `<span class="p-note">${opts.length > 1 ? '영상 고르기' : '이 경기 영상'}</span>` + opts.map(x => `<button class="p-btn" data-v="${x.id}" ${x === v ? 'aria-current="true"' : ''}>${esc(VL(x))}</button>`).join('');
+  $('pFoot').innerHTML = `<span class="p-note">${opts.length > 1 ? '영상 고르기' : '이 경기 영상'}</span>` + opts.map(x => `<button class="p-btn" data-v="${x.id}" ${x === v ? 'aria-current="true"' : ''}>${KL(x)}</button>`).join('');
   $('pFoot').querySelectorAll('[data-v]').forEach(b => b.onclick = () => openVideo(m, m.videos.find(x => x.id === b.dataset.v)));
   mountVideo(v.id); markWatched(v.id); afterOpen(m, v);
 }
