@@ -392,7 +392,14 @@ let data = [];
 const MAIL = 'uvwxyz@kakao.com';
 const CONTACT = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 건의] ')}`;
 const CONTACT_BIZ = `mailto:${MAIL}?subject=${encodeURIComponent('[노스포 협업 문의] ')}`;
-const AD_PUBLIC = `<a class="ad" href="https://www.kcgp.or.kr" target="_blank" rel="noopener"><span class="tag">공익</span><span><b>불법 스포츠 도박, 한 번이 중독이 됩니다</b>혼자 끊기 어렵다면 24시간 무료 상담</span><span class="num">☎ 1336</span></a>`;
+// 공익 광고 여러 개: 휴대폰은 들어올 때마다 하나씩 바뀌고, PC 왼쪽에는 전부
+const PSA = [
+  ['https://www.kcgp.or.kr', '불법 스포츠 도박, 한 번이 중독이 됩니다', '혼자 끊기 어렵다면 24시간 무료 상담', '☎ 1336'],
+  ['https://www.bloodinfo.net', '헌혈 한 번이 세 사람을 살려요', '가까운 헌혈의집을 찾아보세요', '헌혈'],
+  ['https://www.koroad.or.kr', '경기 보며 한잔했다면 운전대는 놓으세요', '음주운전은 한 잔도 안 됩니다', '0잔'],
+].sort(() => Math.random() - .5);
+const psa = ([href, t, d, n]) => `<a class="ad" href="${href}" target="_blank" rel="noopener"><span class="tag">공익</span><span><b>${t}</b>${d}</span><span class="num">${n}</span></a>`;
+const AD_PUBLIC = psa(PSA[0]);
 const AD_SIUME = `<a class="ad siume" href="https://www.siume.co.kr" target="_blank" rel="noopener"><span class="tag">광고</span><span><b>시우미 siume</b>반려동물 전용 세탁세제</span><span class="num">둘러보기</span></a>`;
 let sched = [];   // 앞으로 열릴 경기 (schedule.json)
 let sport = store.get('nospo.sport', 'soccer');
@@ -542,7 +549,10 @@ function extras(m, cls = 'sub') {
   const full = m.videos.find(v => v.kind === 'full' && v !== mainOf(m));
   const games = mainOf(m).kind !== 'game' && m.videos.some(v => v.kind === 'game' && v.n === 1);
   const vod = m.videos.find(v => v.kind === 'vod' && v !== mainOf(m));
-  return (full ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${full.id}">${esc(VL(full))}</button>` : '')
+  // 영상이 여러 개면 짧은 하이라이트도 이름·길이를 붙여 따로 보여줌 (재생 = 어떤 영상인지 헷갈리지 않게)
+  const main = mainOf(m);
+  return ((full || vod) && main.kind !== 'game' ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${main.id}">▶ ${esc(VL(main))}</button>` : '')
+    + (full ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${full.id}">${esc(VL(full))}</button>` : '')
     + (vod ? `<button class="${cls}" data-play="${esc(m.id)}" data-v="${vod.id}">${esc(VL(vod))}</button>` : '')
     + (games ? `<button class="${cls}" data-play="${esc(m.id)}" data-game="1">게임별</button>` : '');
 }
@@ -561,7 +571,7 @@ function heroHtml(m) {
         </div>
       </div>
       <div class="cta">
-        <button class="btn primary" ${playAttr(m)}>${PLAY_ICON}${mainOf(m).kind === 'vod' ? '풀영상 보기' : m.sport === 'ufc' ? '경기 보기' : '하이라이트 보기'}</button>
+        <button class="btn primary" ${playAttr(m)}>${PLAY_ICON}${mainOf(m).kind === 'vod' ? '풀영상 보기' : m.sport === 'ufc' ? '경기 보기' : esc(VL(mainOf(m))) + ' 보기'}</button>
         ${extras(m, 'btn ghost')}
       </div>
     </div>
@@ -827,7 +837,7 @@ document.addEventListener('click', async e => {
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-$('railL').innerHTML = AD_PUBLIC;
+$('railL').innerHTML = PSA.slice(0, 3).map(psa).join('');
 $('railR').innerHTML = AD_SIUME + `<div class="foot-links" style="flex-direction:column"><a href="${CONTACT}" data-c="건의">건의하기</a><a href="${CONTACT_BIZ}" data-c="협업 문의">협업 문의</a></div>`;
 // 건의·협업: 메일 앱이 없는 PC에서도 되도록 주소를 보여주고 복사할 수 있게
 document.addEventListener('click', e => {
