@@ -52,7 +52,7 @@ const FD_TEAM = { 'Arsenal': '아스날', 'Aston Villa': '아스톤 빌라', 'Bo
 if (process.env.FOOTBALL_DATA_KEY) {
   try {
     const j = { matches: [] };   // 무료 키는 한 번에 10일까지만 → 지난 9일, 앞으로 7일 두 번 나눠서
-    for (const [f, t2] of [[ymd(now - 9 * 864e5), ymd(now)], [from, to]]) {
+    for (const [f, t2] of [[ymd(now - 30 * 864e5), ymd(now - 21 * 864e5)], [ymd(now - 20 * 864e5), ymd(now - 11 * 864e5)], [ymd(now - 10 * 864e5), ymd(now)], [from, to]]) {
       const r = await get(`https://api.football-data.org/v4/matches?dateFrom=${f}&dateTo=${t2}`, { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY });
       j.matches.push(...(r.matches || []));
     }
@@ -74,7 +74,7 @@ if (process.env.FOOTBALL_DATA_KEY) {
 const NBA_KO = { ATL: '애틀랜타', BOS: '보스턴', BKN: '브루클린', CHA: '샬럿', CHI: '시카고', CLE: '클리블랜드', DAL: '댈러스', DEN: '덴버', DET: '디트로이트', GS: '골든스테이트', GSW: '골든스테이트', HOU: '휴스턴', IND: '인디애나', LAC: 'LA 클리퍼스', LAL: 'LA 레이커스', MEM: '멤피스', MIA: '마이애미', MIL: '밀워키', MIN: '미네소타', NO: '뉴올리언스', NOP: '뉴올리언스', NY: '뉴욕', NYK: '뉴욕', OKC: '오클라호마시티', ORL: '올랜도', PHI: '필라델피아', PHX: '피닉스', POR: '포틀랜드', SAC: '새크라멘토', SA: '샌안토니오', SAS: '샌안토니오', TOR: '토론토', UTAH: '유타', UTA: '유타', WSH: '워싱턴', WAS: '워싱턴' };
 try {
   let n = 0, all = 0;
-  for (let i = -7; i <= DAYS; i++) {
+  for (let i = -30; i <= DAYS; i++) {
     const day = new Date(now + i * 864e5).toISOString().slice(0, 10).replaceAll('-', '');   // ESPN은 미국 날짜 기준
     const j = await get(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${day}`);
     for (const ev of j.events || []) {
