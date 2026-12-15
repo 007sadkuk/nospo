@@ -397,6 +397,9 @@ const PSA = [
   ['https://www.kcgp.or.kr', '불법 스포츠 도박, 한 번이 중독이 됩니다', '혼자 끊기 어렵다면 24시간 무료 상담', '☎ 1336'],
   ['https://www.bloodinfo.net', '헌혈 한 번이 세 사람을 살려요', '가까운 헌혈의집을 찾아보세요', '헌혈'],
   ['https://www.koroad.or.kr', '경기 보며 한잔했다면 운전대는 놓으세요', '음주운전은 한 잔도 안 됩니다', '0잔'],
+  ['https://www.kcopa.or.kr', '경기는 정식 채널에서 보세요', '불법 스트리밍·불법 중계는 저작권 침해예요', '정식으로'],
+  ['https://ecrm.police.go.kr', '불법 스포츠토토, 보면 신고해 주세요', '경찰청 사이버범죄 신고시스템', '신고'],
+  ['https://www.fss.or.kr', '돈 보내라는 전화, 일단 끊으세요', '보이스피싱 피해 신고·상담', '☎ 1332'],
 ].sort(() => Math.random() - .5);
 const psa = ([href, t, d, n]) => `<a class="ad" href="${href}" target="_blank" rel="noopener"><span class="tag">공익</span><span><b>${t}</b>${d}</span><span class="num">${n}</span></a>`;
 const AD_PUBLIC = psa(PSA[0]);
