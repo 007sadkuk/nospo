@@ -319,6 +319,204 @@ body { background: var(--bg); }
 .cbox .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .cbox .acts > * { height: 40px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; text-decoration: none; }
 .cbox .copy { background: var(--text); color: var(--bg); } .cbox .open { border: 1.5px solid var(--hair); color: var(--text); } .cbox .x { margin-left: auto; color: var(--t3); }
+/* ── E안 에디토리얼 + 종목 배경: 위쪽은 종목 사진 띠, 아래는 종이 같은 밝은 바탕 ── */
+@font-face { font-family: 'Archivo'; font-weight: 800; font-display: swap; src: url(assets/archivo-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-weight: 900; font-display: swap; src: url(assets/archivo-latin-900-normal.woff2) format('woff2'); }
+:root { --disp: 'Archivo', var(--font); --lime: #DCFA8E; --ink: #111210;
+  --paper: #F2F0EA; --bg: var(--paper); --s1: #FFFFFF; --s2: #FFFFFF; --s3: #E4E1D9; --hair: rgba(17,18,16,.09);
+  --text: #111210; --t2: #55554F; --t3: #9C9A92; color-scheme: light;
+  --img: url(assets/turf.webp); --bandh: 440px; --shade: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.12) 40%, rgba(0,0,0,.5)); }
+@media (min-width: 760px) { :root { --bandh: 560px; } }
+body:has(.tab[data-sport="baseball"][aria-selected="true"]) { --img: url(assets/baseball.webp); }
+body:has(.tab[data-sport="basketball"][aria-selected="true"]) { --img: url(assets/court.webp); }
+body:has(.tab[data-sport="lck"][aria-selected="true"]) { --img: url(assets/lck.webp); }
+body:has(.tab[data-sport="ufc"][aria-selected="true"]) { --img: url(assets/cage.webp); --shade: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.05) 40%, rgba(0,0,0,.45)); }
+html { background: var(--paper); }
+body { background: transparent; }
+/* 종목 사진 띠: 화면 맨 위 전체 폭 (스크립트가 없을 때도 보이는 기본 배경) */
+body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--bandh); z-index: 0; pointer-events: none;
+  background: var(--shade), var(--img) center 40% / cover no-repeat, #1b1b1b; }
+/* 탭 바꿀 때 겹쳐 바뀌는 사진 층 (e-motion 스크립트가 만듦) */
+.bandfx { position: absolute; left: 0; right: 0; top: 0; height: var(--bandh); z-index: 0; pointer-events: none; overflow: hidden; background: #1b1b1b; }
+.bandfx i { position: absolute; inset: 0; background-position: center 40%; background-size: cover; opacity: 0; transform: scale(1.06); transition: opacity .55s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.bandfx i.on { opacity: 1; transform: scale(1); }
+.bandfx::after { content: ''; position: absolute; inset: 0; background: var(--shade); }
+body > div.wrap, main.wrap { position: relative; z-index: 1; }
+
+/* 헤더: 사진 위에서는 투명, 내리면 흰 바로 바뀌어 위에 붙음 */
+.top { position: sticky; top: -52px; z-index: 20; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .25s, box-shadow .25s; }
+.top::after { display: none; }
+body.scrolled .top { background: rgba(242,240,234,.88); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); box-shadow: 0 1px 0 rgba(17,18,16,.08); }
+body.scrolled .top .wordmark { color: var(--ink); } body.scrolled .top .updated { color: var(--t2); }
+body.scrolled .tab { background: #fff; color: var(--ink); border-color: rgba(17,18,16,.12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.scrolled .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tab { transition: background .25s, color .25s, border-color .25s; }
+/* 큰 제목이 아래에서 올라옴 */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+body.swap > div.wrap::after { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+body.swap > div.wrap::before { animation: rise .6s .08s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .bandfx i { transition: none; } body.swap > div.wrap::after, body.swap > div.wrap::before { animation: none; } }
+.brand { height: 60px; }
+.wordmark { font-family: var(--disp); font-weight: 900; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.wordmark i { color: var(--lime); }
+.tagline { display: none; }
+.updated { color: rgba(255,255,255,.8); }
+.updated::before { background: var(--lime); }
+.tabs { gap: 6px; padding-bottom: 12px; }
+.tab { height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 14px; font-weight: 700; }
+.tab .ti, .tab .ti svg { width: 16px; height: 16px; }
+.tab .n { color: inherit; opacity: .6; }
+.tab[aria-selected="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.tab[aria-selected="true"]::after { display: none; }
+
+/* 큰 영문 제목: 사진 위, 왼쪽 정렬 */
+body > div.wrap { position: relative; margin-top: calc(var(--bandh) - 210px); background: var(--paper); border-radius: 30px 30px 0 0; padding-top: 22px; }
+body > div.wrap::before, body > div.wrap::after { position: absolute; left: 20px; right: 20px; color: #fff; pointer-events: none; font-family: var(--disp); text-transform: uppercase; }
+body > div.wrap::before { content: 'No spoiler · Highlights'; top: -150px; font-size: 11.5px; font-weight: 800; letter-spacing: .22em; opacity: .85; }
+body > div.wrap::after { content: 'Football'; bottom: calc(100% + 26px); font-size: 60px; font-weight: 900; letter-spacing: -.02em; line-height: .92; text-shadow: 0 4px 30px rgba(0,0,0,.3); white-space: pre-line; }
+body:has(.tab[data-sport="baseball"][aria-selected="true"]) > div.wrap::after { content: 'Baseball'; }
+body:has(.tab[data-sport="basketball"][aria-selected="true"]) > div.wrap::after { content: 'Basket\A ball'; }
+body:has(.tab[data-sport="lck"][aria-selected="true"]) > div.wrap::after { content: 'LCK'; }
+body:has(.tab[data-sport="ufc"][aria-selected="true"]) > div.wrap::after { content: 'Fight\A night'; }
+body > div.wrap::before { top: auto; bottom: calc(100% + 26px + 60px * .92 * var(--lines, 1) + 14px); }
+body:has(.tab[data-sport="basketball"][aria-selected="true"]), body:has(.tab[data-sport="ufc"][aria-selected="true"]) { --lines: 2; }
+@media (max-width: 420px) { body > div.wrap::before, body > div.wrap::after { left: 16px; right: 16px; } }
+@media (min-width: 760px) {
+  body > div.wrap { margin-top: calc(var(--bandh) - 250px); padding-inline: 40px; padding-top: 30px; }
+  main.wrap { padding-inline: 40px; }
+  body > div.wrap::before, body > div.wrap::after { left: 40px; right: 40px; }
+  body > div.wrap::after { font-size: 120px; bottom: calc(100% + 30px); white-space: nowrap; }
+  body:has(.tab[data-sport="basketball"][aria-selected="true"]) > div.wrap::after { content: 'Basketball'; }
+  body:has(.tab[data-sport="ufc"][aria-selected="true"]) > div.wrap::after { content: 'Fight night'; }
+  body > div.wrap::before { bottom: calc(100% + 30px + 120px * .92 + 16px); font-size: 13px; }
+}
+
+/* 시트 안 도구 */
+.tools { padding: 0 0 12px; }
+.search, .cal { height: 44px; background: #fff; color: var(--t3); box-shadow: inset 0 0 0 1px var(--hair); }
+.search input { font-size: 15px; }
+.cal { color: var(--text); }
+.cal.on { background: var(--ink); color: #fff; }
+.leagues { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-inline: -20px; padding: 0 20px 6px; }
+@media (max-width: 420px) { .leagues { margin-inline: -16px; padding-inline: 16px; } }
+@media (min-width: 760px) { .leagues { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
+.chip { height: 34px; border: 1px solid rgba(17,18,16,.16); background: transparent; color: var(--t2); font-size: 13px; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+main { background: var(--paper); padding-top: 16px; gap: 34px; }
+.range { background: none; padding: 0; color: var(--t3); font-size: 13px; }
+.range b { color: var(--t2); font-weight: 700; }
+
+/* 섹션 제목: 한글 굵게 + 영문 코드 작게 */
+.sec-h, .sec-h:has(span.sub) { flex-direction: row; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.sec-h b, .sec-h:has(span.sub) b, .sec-h:not(:has(span)) b { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -.03em; }
+.sec-h span, .sec-h span.sub { font-family: var(--disp); font-size: 12px; font-weight: 800; color: var(--t3); letter-spacing: .08em; line-height: 1; text-transform: uppercase; }
+
+/* 대표 경기: 세로로 긴 사진 카드 (지금 종목 사진) */
+.hero, .hero:nth-child(n) { position: relative; border-radius: 26px; color: #fff; min-height: 460px; display: flex;
+  background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.72) 92%), var(--img) center 65% / cover, #1b1b1b; }
+.hero::before { background: none; }
+.hero-in, .hero-in:nth-child(n) { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; gap: 20px; }
+.hero-in > .left { gap: 10px; }
+.hero .meta { color: rgba(255,255,255,.85); font-size: 12.5px; }
+.hero .meta .si { color: rgba(255,255,255,.85) !important; }
+.hero .meta .new { position: absolute; top: 20px; left: 20px; background: var(--lime); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-family: var(--disp); font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+.hero .tb { display: none; }
+.matchup { display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left; margin: 0; }
+.side { flex-direction: row; gap: 0; }
+.side .nm { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -.05em; line-height: 1.12; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.vsbox { display: none; }
+.cta { gap: 8px; }
+.btn { height: 52px; border-radius: 999px; font-size: 15px; font-weight: 800; }
+.btn.primary { background: #fff; color: var(--ink); }
+.btn.ghost { background: rgba(255,255,255,.18); color: #fff; backdrop-filter: blur(10px); }
+@media (min-width: 760px) {
+  .hero, .hero:nth-child(n) { min-height: 400px; }
+  .hero-in, .hero-in:nth-child(n) { flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 34px 40px; }
+  .hero .meta .new { top: 28px; left: 30px; }
+  .side .nm { font-size: 52px; }
+  .cta { width: 240px; }
+}
+
+/* 경기 목록: 흰 판 + 얇은 구분선 */
+.list { background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; gap: 0; box-shadow: 0 1px 0 rgba(17,18,16,.04); }
+@media (min-width: 760px) { .list { display: grid; grid-template-columns: 1fr 1fr; } .list .row:nth-child(odd) { border-right: 1px solid var(--hair) !important; } }
+.row, .row:nth-child(n) { --band: #fff; background: #fff; color: var(--text); border-radius: 0; padding: 16px 18px; border-top: 1px solid var(--hair) !important; }
+.list .row:first-child { border-top: 0 !important; }
+@media (min-width: 760px) { .list .row:nth-child(2) { border-top: 0 !important; } }
+@media (hover: hover) { .row:hover, .row:nth-child(n):hover { background: #FAF9F5; } }
+.row .lg, .row .lg .si { color: var(--t3); font-size: 12px; }
+.row .teams { gap: 3px; }
+.row .tm { font-size: 18px; font-weight: 800; letter-spacing: -.035em; line-height: 1.25; }
+.row .tm .tb { display: none; }
+.row .go { width: 42px; height: 42px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) { .row:hover .go { background: var(--ink); color: #fff; } }
+.row .mini { background: var(--paper); color: var(--text); }
+.seen, .kr { background: var(--paper); color: var(--text); }
+/* 다가오는 경기: 굵은 시간 + 대진 */
+.row.up, .row.up:nth-child(n) { background: #fff; padding: 14px 18px; gap: 16px; }
+.row.up:hover { background: #fff !important; }
+.row.up .when { align-items: flex-start; min-width: 64px; gap: 2px; }
+.row.up .when b { font-size: 11px; color: var(--t3); font-weight: 600; }
+.row.up .when span { font-family: var(--disp); font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: 0; }
+.row.up .vs-line { font-size: 16px; font-weight: 800; color: var(--text); }
+.row.up .vs-line i { color: var(--t3); }
+.row.up .lg { color: var(--t3); }
+
+/* 빈 화면 */
+.state { padding: 64px 16px; }
+.state b { color: var(--text); }
+
+/* 광고·버튼 */
+.ad { background: transparent; border: 1px solid rgba(17,18,16,.14); border-radius: 18px; }
+.ad .tag { border-color: rgba(17,18,16,.14); }
+.ad .num { font-family: var(--disp); color: var(--ink); font-size: 18px; }
+.moreall { height: 50px; padding: 0 28px; background: var(--ink); color: #fff; border: 0; font-weight: 800; }
+.foot-links a { background: #fff; color: var(--text); border: 1px solid var(--hair); }
+.foot { color: var(--t3); }
+.star { color: var(--ink); }
+.install { background: #fff; }
+
+/* ── 가독성 보강 ── */
+:root { --t2: #3A3A35; --t3: #6A6862; --hair: rgba(17,18,16,.13); --paper: #EFEDE6; }
+body { font-size: 16px; }
+.updated { font-size: 13px; color: rgba(255,255,255,.92); }
+.tab { font-size: 14.5px; height: 38px; background: rgba(0,0,0,.32); border-color: rgba(255,255,255,.4); }
+body.scrolled .tab { color: var(--t2); border-color: rgba(17,18,16,.18); }
+body.scrolled .tab[aria-selected="true"] { color: #fff; }
+body > div.wrap::before { font-size: 12.5px; opacity: 1; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+.search, .cal { height: 48px; box-shadow: inset 0 0 0 1px rgba(17,18,16,.14); }
+.search input { font-size: 16px; }
+.search input::placeholder { color: var(--t3); }
+.chip { height: 36px; font-size: 14px; color: var(--t2); background: #fff; border-color: rgba(17,18,16,.16); }
+.range { font-size: 14px; color: var(--t2); }
+.range b { color: var(--ink); }
+.sec-h b, .sec-h:has(span.sub) b, .sec-h:not(:has(span)) b { font-size: 22px; }
+.sec-h span, .sec-h span.sub { font-size: 13px; color: var(--t2); }
+/* 대표 카드: 사진 아래쪽을 더 어둡게 해서 흰 글씨가 또렷하게 */
+.hero, .hero:nth-child(n) { background: linear-gradient(180deg, rgba(0,0,0,.08) 20%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.85) 100%), var(--img) center 65% / cover, #1b1b1b; }
+.hero .meta { font-size: 14px; color: #fff; font-weight: 600; }
+.hero .meta .si { color: #fff !important; }
+.side .nm { font-size: 38px; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+/* 목록 */
+.list { box-shadow: 0 0 0 1px rgba(17,18,16,.08); }
+.row, .row:nth-child(n) { padding-top: 18px; padding-bottom: 18px; }
+.row .lg, .row .lg .si { color: var(--t2); font-size: 13px; font-weight: 600; }
+.row .tm { font-size: 19px; line-height: 1.35; }
+.row .go { width: 46px; height: 46px; box-shadow: inset 0 0 0 2px var(--ink); }
+.row .mini { font-size: 13px; color: var(--t2); }
+.row.up .when { min-width: 72px; }
+.row.up .when b { font-size: 12.5px; color: var(--t2); }
+.row.up .when span { font-size: 22px; }
+.row.up .vs-line { font-size: 18px; }
+.row.up .vs-line i { color: var(--t3); }
+.row.up .lg { color: var(--t2); }
+.ad { font-size: 14px; color: var(--t2); border-color: rgba(17,18,16,.18); background: #fff; }
+.ad b { font-size: 15.5px; }
+.state { color: var(--t2); font-size: 15px; }
+.foot { color: var(--t2); font-size: 13px; }
+/* 공익 광고 숨김 (시우미 광고·건의 링크는 그대로) */
+.in-list-ad:has(.ad:not(.siume)), .rail.l { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -867,5 +1065,6 @@ document.addEventListener('click', e => {
 load();
 setInterval(() => { if (!$('player').classList.contains('on')) load(); }, 10 * 60 * 1000);
 </script>
+<script src="e-motion.js"></script>
 </body>
 </html>
