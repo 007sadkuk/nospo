@@ -539,6 +539,10 @@ body > div.wrap { border-radius: 20px 20px 0 0; }
 /* 큰 영문 제목 위 작은 문구는 빼서 덜 꾸민 느낌으로 */
 body > div.wrap::before { display: none; }
 
+/* 목록 버튼: 재생 아이콘 자리(오른쪽)에 영상 이름 버튼. 하나면 가운데, 둘 이상이면 위아래로 */
+.row .right.btns { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding-left: 12px; align-self: center; }
+.row .btns .mini { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 104px; padding: 0 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; background: var(--ink); color: #fff; white-space: nowrap; }
+.row .btns .mini + .mini { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 </style>
 </head>
 <body>
@@ -794,6 +798,14 @@ function extras(m, cls = 'sub', withMain = true) {
   return list.map(v => `<button class="${cls}" data-play="${esc(m.id)}" data-v="${v.id}">${KL(v)}</button>`).join('')
     + (games ? `<button class="${cls}" data-play="${esc(m.id)}" data-game="1">게임별</button>` : '');
 }
+// 목록의 경기 버튼: 영상 종류마다 이름 버튼 하나씩 (하이라이트 / 풀 하이라이트 / 풀영상 / 게임별). 재생 아이콘 없이 통일
+function rowBtns(m) {
+  const kinds = ['main', 'full', 'vod'].map(k => m.videos.find(v => v.kind === k)).filter(Boolean);
+  const games = m.videos.some(v => v.kind === 'game' && v.n === 1);
+  const btns = kinds.map(v => `<button class="mini" data-play="${esc(m.id)}" data-v="${v.id}">${KL(v)}</button>`);
+  if (games) btns.push(`<button class="mini" data-play="${esc(m.id)}" data-game="1">게임별</button>`);
+  return btns.length ? btns.join('') : `<button class="mini" ${playAttr(m)}>${KL(mainOf(m))}</button>`;
+}
 const LOCK_SM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function heroHtml(m) {
   const [a, b = ''] = m.teams.split(' vs ');
@@ -857,9 +869,8 @@ function rowHtml(m, withSport) {
       <div class="lg"><span class="si">${SICON[m.sport] || ''}</span>${withSport ? `<span class="sp">${SPORTS[m.sport].name}</span> · ` : ''}${esc(m.league)}${series}${TIME(m)} ${KRB(m)} ${SEEN(m)}</div>
       <div class="tm">${badge(a)}<span>${esc(a)}${STAR(a)}</span></div>
       <div class="tm">${badge(b)}<span>${esc(b)}${STAR(b)}</span></div>
-      ${extras(m, 'mini') ? `<div class="more">${extras(m, 'mini')}</div>` : ''}
     </div>
-    <div class="right"><span class="go">${PLAY_ICON}</span></div>
+    <div class="right btns">${rowBtns(m)}</div>
   </article>`;
 }
 
