@@ -681,9 +681,16 @@ const savePos = () => { const k = Object.keys(pos); if (k.length > 200) k.slice(
 const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 
 // ── 데이터 ──
+// 같은 팀이 채널마다 다른 이름으로 들어오는 것 → 한 이름으로 (일정표 이름 기준)
+const ALIAS = { 'KB 스타즈': 'KB스타즈', 'AS로마': 'AS 로마', 'AT. 마드리드': 'AT 마드리드', '맨체스터 시티': '맨시티', 'C.브뤼헤': '브뤼헤', '클뤼프 브뤼헤': '브뤼헤',
+  'C.팰리스': '크리스탈 팰리스', '아스톤빌라': '아스톤 빌라', '소시에다드': '레알 소시에다드', '베르셰바': '하포엘 베르셰바', '아테네': 'AEK 아테네', '빌바오': '아틀레틱',
+  '맨체스터 유나이티드': '맨유', '토트넘 홋스퍼': '토트넘', 'PAE AEK': 'AEK 아테네', 'Viking': '비킹', 'Sabah FK': '사바' };
+const canon = teams => teams.split(' vs ').map(t => ALIAS[t.trim()] || t.trim()).join(' vs ');
+if ([...favs].some(t => ALIAS[t])) { [...favs].forEach(t => { if (ALIAS[t]) { favs.delete(t); favs.add(ALIAS[t]); } }); store.set('nospo.fav', [...favs]); }   // 예전 이름으로 저장한 내 팀도 옮김
 function normalize(m) {
   // 일부 채널 제목은 한글 자모가 풀어진 형태라 검색이 안 됨 → 표준 형태로 맞춤
   m.teams = String(m.teams || '').normalize('NFC').split(' vs ').map(t => t.replace(/^(준?PO|승강\s*PO)\s+/, '').trim()).join(' vs ');   // 'PO 서울E' → '서울E'
+  m.teams = canon(m.teams);
   m.league = String(m.league || '').normalize('NFC');
   if (!m.videos) {   // 예전 형식(highlight 필드)도 읽기
     const id = u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [])[1];
@@ -703,7 +710,7 @@ async function load() {
       const t = new Date(d.updated);
       $('updated').textContent = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} 업데이트`;
     }
-    try { const s = await (await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' })).json(); sched = (s.games || []).map(g => ({ ...g, teams: String(g.teams).normalize('NFC') })); } catch { sched = []; }
+    try { const s = await (await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' })).json(); sched = (s.games || []).map(g => ({ ...g, teams: canon(String(g.teams).normalize('NFC')) })); } catch { sched = []; }
     render();
     openShared();
   } catch (e) {
