@@ -9,6 +9,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const safeId = id => /^[A-Za-z0-9_-]+$/.test(id);
 
 const data = JSON.parse(readFileSync('data.json', 'utf8'));
+// 경기 일시: schedule.json에서 같은 종목·같은 팀·날짜 ±2일인 경기를 찾음 (사이트 목록과 같은 방식). 없으면 영상 올라온 날짜
+const sched = existsSync('schedule.json') ? (JSON.parse(readFileSync('schedule.json', 'utf8')).games || []) : [];
+const nm = s => String(s || '').normalize('NFC').replace(/[\s.\-'·]/g, '').toLowerCase();
+const same = (x, y) => { x = nm(x); y = nm(y); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const dayText = d => { const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth() + 1}월 ${t.getUTCDate()}일(${WD[t.getUTCDay()]})`; };
+function when(m) {
+  const [a, b = ''] = String(m.teams).split(' vs ');
+  const day = Date.parse(m.date);
+  const g = sched.find(g => g.sport === m.sport && Date.parse(g.at) < Date.now() && Math.abs(Date.parse(g.date) - day) <= 2 * 864e5 && (() => {
+    const [c, d = ''] = String(g.teams).split(' vs ');
+    return (same(a, c) && same(b, d)) || (same(a, d) && same(b, c));
+  })());
+  if (g) return `${dayText(g.date)} ${g.time} 경기`;
+  return m.date ? dayText(m.date) : '';
+}
 const matches = (data.matches || []).filter(m => m.id && safeId(m.id) && m.teams);
 mkdirSync('m', { recursive: true });
 
@@ -20,7 +36,7 @@ for (const m of matches) {
   const teams = String(m.teams).normalize('NFC');
   const sport = SPORT_NAME[m.sport] ? m.sport : 'soccer';
   const title = `${teams} 하이라이트`;
-  const desc = `${m.league ? m.league + ' · ' : ''}결과는 숨겼어요. 스포 없이 보세요.`;
+  const desc = `${[m.league, when(m)].filter(Boolean).join(' · ')} · 결과는 숨겼어요. 스포 없이 보세요.`;
   const to = `/?m=${m.id}`;
   const html = `<!DOCTYPE html>
 <html lang="ko">
