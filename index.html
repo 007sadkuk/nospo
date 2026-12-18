@@ -543,6 +543,7 @@ body > div.wrap::before { display: none; }
 .row .right.btns { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding-left: 12px; align-self: center; }
 .row .btns .mini { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 104px; padding: 0 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; background: var(--ink); color: #fff; white-space: nowrap; }
 .row .btns .mini + .mini { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; background: #fff; color: #111; padding: 12px 18px; border-radius: 12px; font-size: 14.5px; font-weight: 700; box-shadow: 0 8px 30px rgba(0,0,0,.35); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -586,6 +587,7 @@ body > div.wrap::before { display: none; }
   <div class="p-bar">
     <button class="p-ico" id="pClose" aria-label="목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="p-title"><div class="l" id="pLeague"></div><div class="t" id="pTitle"></div></div>
+    <button class="p-ico" id="pShare" aria-label="이 경기 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
   </div>
   <div class="p-ctrl" id="pCtrl">
     <button class="p-btn resume" id="pResume" hidden></button>
@@ -690,6 +692,7 @@ async function load() {
     }
     try { const s = await (await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' })).json(); sched = (s.games || []).map(g => ({ ...g, teams: String(g.teams).normalize('NFC') })); } catch { sched = []; }
     render();
+    openShared();
   } catch (e) {
     $('main').innerHTML = `<div class="state"><b>경기 목록을 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 시도해 주세요.<br><button id="retry">다시 시도</button></div>`;
     $('retry').onclick = load;
@@ -1044,6 +1047,36 @@ function closePlayer(fromHistory) {
   render();
 }
 $('pClose').onclick = () => closePlayer();
+// ── 공유: 경기마다 m/<id>.html (메신저 미리보기에 팀·리그만, 결과 없음) ──
+let sharedDone = false;
+function openShared() {
+  if (sharedDone) return; sharedDone = true;
+  const id = new URLSearchParams(location.search).get('m');
+  if (!id) return;
+  history.replaceState(null, '', location.pathname);
+  const m = data.find(x => x.id === id);
+  if (!m) return;
+  if (m.sport !== sport) { sport = m.sport; league = '전체'; render(); }
+  const v = mainOf(m);
+  if (v.kind === 'game') openGame(m, 1); else openVideo(m, v);
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+}
+$('pShare').onclick = async () => {
+  if (!current) return;
+  const m = current.match;
+  const url = `${location.origin}/m/${encodeURIComponent(m.id)}.html`;
+  const title = `${m.teams} 하이라이트`;
+  if (navigator.share) {
+    try { await navigator.share({ title, text: `${title} · 결과는 숨겼어요. 스포 없이 보세요.`, url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('링크를 복사했어요. 결과 없이 공유돼요'); }
+  catch { prompt('이 링크를 복사해서 보내세요', url); }
+};
+
 addEventListener('popstate', () => { if ($('player').classList.contains('on')) closePlayer(true); });
 // 재생 조작 버튼 (화면을 안 눌러도 되게)
 const RATES = [1, 1.25, 1.5, 2, 0.75];
