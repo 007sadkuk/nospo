@@ -547,6 +547,15 @@ body > div.wrap::before { display: none; }
 /* 영상 화면(검은 바탕) 제목이 어둡게 묻히던 것: 흰 글씨로 */
 .player .p-title .t, .player .p-bar .p-ico { color: #fff; }
 .player .p-title .l { color: rgba(255,255,255,.72); font-size: 13px; }
+/* 검색창 팀 바로가기 */
+.qsug { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 2px 0 14px; }
+.qsug[hidden] { display: none; }
+.qsug > b { width: 100%; font-size: 13px; font-weight: 700; color: var(--ink); }
+.qsug .qchip { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.qsug .qchip .tb { width: 28px; height: 28px; font-size: 10px; }
+.row .lg { flex-wrap: wrap; row-gap: 2px; }
+.row .lg > span { flex-shrink: 0; }
+.qsug .qchip i { font-style: normal; font-size: 12.5px; font-weight: 600; color: #555; }
 </style>
 </head>
 <body>
@@ -573,6 +582,7 @@ body > div.wrap::before { display: none; }
     <button class="cal" id="calBtn" aria-expanded="false" aria-controls="rangeP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="calText">기간</span></button>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="팀·선수 검색" autocomplete="off" enterkeyhint="search" aria-label="경기 검색"></label>
   </div>
+  <div class="qsug" id="qSug" hidden></div>
   <div class="rangep" id="rangeP" hidden>
     <label>부터<input type="date" id="dFrom"></label>
     <label>까지<input type="date" id="dTo"></label>
@@ -898,6 +908,22 @@ $('dGo').addEventListener('click', () => {
 });
 $('q').addEventListener('input', e => { query = e.target.value; render(); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+// 검색창 팀 바로가기: 누르면 내 팀·이 종목 자주 나오는 팀, 치는 동안엔 맞는 팀을 배지로 보여줌
+function teamSug() {
+  const q = nm($('q').value), cnt = new Map();
+  data.forEach(m => m.teams.split(' vs ').forEach(t => { if (!t) return; const k = m.sport + '|' + t; cnt.set(k, (cnt.get(k) || 0) + 1); }));
+  let list = [...cnt].map(([k, n]) => { const [sp, t] = k.split('|'); return { sp, t, n }; });
+  list = q ? list.filter(x => nm(x.t).includes(q) || nm(teamOf(x.t).code).includes(q)).sort((a, b) => (nm(b.t).startsWith(q) - nm(a.t).startsWith(q)) || b.n - a.n)
+           : list.filter(x => x.sp === sport).sort((a, b) => (isFavTeam(b.t) - isFavTeam(a.t)) || b.n - a.n);
+  list = list.slice(0, 8);
+  $('qSug').hidden = !list.length;
+  $('qSug').innerHTML = (q ? '' : '<b>바로 찾기</b>') + list.map(x => `<button class="qchip" data-team="${esc(x.t)}">${badge(x.t)}<span>${esc(x.t)}${STAR(x.t)}</span>${q ? `<i>${SPORTS[x.sp].name}</i>` : ''}</button>`).join('');
+}
+$('q').addEventListener('focus', teamSug);
+$('q').addEventListener('input', teamSug);
+$('q').addEventListener('blur', () => setTimeout(() => { $('qSug').hidden = true; }, 150));
+$('qSug').addEventListener('pointerdown', e => e.preventDefault());   // 누르는 순간 검색창이 닫히지 않게
+$('qSug').addEventListener('click', e => { const b = e.target.closest('.qchip'); if (!b) return; query = $('q').value = b.dataset.team; $('qSug').hidden = true; $('q').blur(); render(); window.scrollTo(0, 0); });
 $('home').addEventListener('click', () => { query = ''; $('q').value = ''; sport = 'soccer'; league = '전체'; pickDate = null; store.set('nospo.sport', sport); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
 document.addEventListener('click', e => {
