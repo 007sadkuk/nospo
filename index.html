@@ -827,7 +827,7 @@ function render() {
   $('main').innerHTML = installHtml() + range + bar + latSec + favSec + hero + `<div class="in-list-ad">${AD_PUBLIC}</div>` + soonSec + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
     return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
-  }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}" data-c="건의">건의하기</a><a href="${CONTACT_BIZ}" data-c="협업 문의">협업 문의</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
+  }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}" data-c="건의">건의하기</a><a href="${CONTACT_BIZ}" data-c="협업 문의">협업 문의</a><a href="/about.html">노스포 소개</a><a href="/privacy.html">개인정보처리방침</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
 }
 const SEEN = () => '';   // '시청함' 표시는 안 씀
 // 영상 이름 + 길이 (예: 하이라이트 3분, 풀 하이라이트 12분)
