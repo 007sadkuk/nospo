@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:멤피스 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:d1e4f598a88a0849196431ee869b0939ba66e79f@nospo
+DTSTAMP:20261124T000000Z
+DTSTART:20261124T000000Z
+DTEND:20261124T023000Z
+SUMMARY:멤피스 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9765121c8577ebd0481e2412167aa6b65b80b7c5@nospo
+DTSTAMP:20261126T010000Z
+DTSTART:20261126T010000Z
+DTEND:20261126T033000Z
+SUMMARY:LA 클리퍼스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ef75e3359efcd3270fed2c61de059c2fef77be56@nospo
+DTSTAMP:20261128T013000Z
+DTSTART:20261128T013000Z
+DTEND:20261128T040000Z
+SUMMARY:멤피스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e28a0f62a4159bf7b4145ab5a5b3fa25b2ac7717@nospo
+DTSTAMP:20261129T210000Z
+DTSTART:20261129T210000Z
+DTEND:20261129T233000Z
+SUMMARY:LA 레이커스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d8123fda0b4a34043ba08d45013191042a2b13e6@nospo
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T000000Z
+DTEND:20261202T023000Z
+SUMMARY:멤피스 vs 필라델피아 (NBA)
+LOCATION:Xfinity Mobile Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5afaa5cabe0f9730e4edb1b996a2a2e88fe5fafa@nospo
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T000000Z
+DTEND:20261203T023000Z
+SUMMARY:멤피스 vs 디트로이트 (NBA)
+LOCATION:Little Caesars Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9e3cf5366c16bf14dc054d5789971d80ea52dec4@nospo
+DTSTAMP:20261206T030000Z
+DTSTART:20261206T030000Z
+DTEND:20261206T053000Z
+SUMMARY:멤피스 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:764fc8f373116cf98281c429e8d23c672fbb18e0@nospo
+DTSTAMP:20261209T023000Z
+DTSTART:20261209T023000Z
+DTEND:20261209T050000Z
+SUMMARY:샌안토니오 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0a4a52eadfedae1f0131ef2d32f2e1be1fab4ce@nospo
+DTSTAMP:20261212T220000Z
+DTSTART:20261212T220000Z
+DTEND:20261213T003000Z
+SUMMARY:밀워키 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7cb47439d5cdc99cc5678c7bb217d3d64161ea78@nospo
+DTSTAMP:20261215T010000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T033000Z
+SUMMARY:골든스테이트 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:fa40db50b91e2bbae1a064902caaad5f38174918@nospo
+DTSTAMP:20261217T010000Z
+DTSTART:20261217T010000Z
+DTEND:20261217T033000Z
+SUMMARY:마이애미 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2a092ab15b2c7f36bd874b164df494c38bbdc9f@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:휴스턴 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0db701be991cb67dcc35ac77e5a7c0d0a6b44d99@nospo
+DTSTAMP:20261220T210000Z
+DTSTART:20261220T210000Z
+DTEND:20261220T233000Z
+SUMMARY:피닉스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0ce146437cd7d346027b3262568aae8836d9718d@nospo
+DTSTAMP:20261222T010000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T033000Z
+SUMMARY:멤피스 vs 뉴올리언스 (NBA)
+LOCATION:Smoothie King Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:75ccb134751e0087c2ba2d1d787c5492eb14cfc6@nospo
+DTSTAMP:20261224T010000Z
+DTSTART:20261224T010000Z
+DTEND:20261224T033000Z
+SUMMARY:토론토 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:30446a922cb49e95d98b2dcc164b3220d0113409@nospo
+DTSTAMP:20261227T033000Z
+DTSTART:20261227T033000Z
+DTEND:20261227T060000Z
+SUMMARY:멤피스 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbded241388ede3daccdad877112d059524b87d2@nospo
+DTSTAMP:20261228T020000Z
+DTSTART:20261228T020000Z
+DTEND:20261228T043000Z
+SUMMARY:멤피스 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

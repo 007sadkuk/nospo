@@ -1,0 +1,208 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:샌안토니오 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e9f63ca76446aada8b95d8516adc06c2255e1c3c@nospo
+DTSTAMP:20261124T030000Z
+DTSTART:20261124T030000Z
+DTEND:20261124T053000Z
+SUMMARY:샌안토니오 vs 새크라멘토 (NBA)
+LOCATION:Golden 1 Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7aba4d764a4f9dbf5af1e17f4d9a95f1f2187dad@nospo
+DTSTAMP:20261126T030000Z
+DTSTART:20261126T030000Z
+DTEND:20261126T053000Z
+SUMMARY:샌안토니오 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a377393c9ba511518d7168d3a9bc28ef80dda48@nospo
+DTSTAMP:20261128T023000Z
+DTSTART:20261128T023000Z
+DTEND:20261128T050000Z
+SUMMARY:LA 레이커스 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:fd0708632002eb93b00a271f6248d5ede32ac26e@nospo
+DTSTAMP:20261129T210000Z
+DTSTART:20261129T210000Z
+DTEND:20261129T233000Z
+SUMMARY:보스턴 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:353a42a64701e3bd3e0d2d64b6f272043dcc02a7@nospo
+DTSTAMP:20261201T010000Z
+DTSTART:20261201T010000Z
+DTEND:20261201T033000Z
+SUMMARY:샌안토니오 vs 밀워키 (NBA)
+LOCATION:Fiserv Forum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:abbf3bf02dc772b70a851a50863c5dc8d199d07e@nospo
+DTSTAMP:20261203T010000Z
+DTSTART:20261203T010000Z
+DTEND:20261203T033000Z
+SUMMARY:토론토 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4c3f33e4a4201f6d7d6a27969a5b37f2b3ef1c21@nospo
+DTSTAMP:20261205T023000Z
+DTSTART:20261205T023000Z
+DTEND:20261205T050000Z
+SUMMARY:샌안토니오 vs 댈러스 (NBA)
+LOCATION:American Airlines Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:764fc8f373116cf98281c429e8d23c672fbb18e0@nospo
+DTSTAMP:20261209T023000Z
+DTSTART:20261209T023000Z
+DTEND:20261209T050000Z
+SUMMARY:샌안토니오 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d6d90935e1e56da11713b299bd91bd53edc4f26a@nospo
+DTSTAMP:20261212T010000Z
+DTSTART:20261212T010000Z
+DTEND:20261212T033000Z
+SUMMARY:샌안토니오 vs 보스턴 (NBA)
+LOCATION:Hinkle Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:71365a4847ae1679ab62953917f91d257097aebb@nospo
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T000000Z
+DTEND:20261214T023000Z
+SUMMARY:LA 클리퍼스 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6f0e6634619e0e77cea8ecd78b25de74a9ce9f16@nospo
+DTSTAMP:20261216T010000Z
+DTSTART:20261216T010000Z
+DTEND:20261216T033000Z
+SUMMARY:샌안토니오 vs 클리블랜드 (NBA)
+LOCATION:Rocket Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1846688778e1afebc87ace27e5a03a607b914164@nospo
+DTSTAMP:20261217T003000Z
+DTSTART:20261217T003000Z
+DTEND:20261217T030000Z
+SUMMARY:샌안토니오 vs 토론토 (NBA)
+LOCATION:Scotiabank Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ff5dcec90b6b06abbb0ce03f2a0be16085dfa7@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:시카고 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:3ae14f52cf8e1778e9bd8bc346306171b7178b0c@nospo
+DTSTAMP:20261221T000000Z
+DTSTART:20261221T000000Z
+DTEND:20261221T023000Z
+SUMMARY:샌안토니오 vs 뉴올리언스 (NBA)
+LOCATION:Smoothie King Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6a47f2dd4191a3f15fb92720ae421e22b4ba21a1@nospo
+DTSTAMP:20261222T010000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T033000Z
+SUMMARY:밀워키 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:35bb8fb1bd629045a26d7dd9a9278feb7fbd2759@nospo
+DTSTAMP:20261224T003000Z
+DTSTART:20261224T003000Z
+DTEND:20261224T030000Z
+SUMMARY:샌안토니오 vs 브루클린 (NBA)
+LOCATION:Barclays Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:82e01ba213c8b1ca882d298f30d8534d2d39445e@nospo
+DTSTAMP:20261225T170000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T193000Z
+SUMMARY:샌안토니오 vs 뉴욕 (NBA)
+LOCATION:Madison Square Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:307b16ef7715d16d189678225dbd77935d7583c3@nospo
+DTSTAMP:20261228T000000Z
+DTSTART:20261228T000000Z
+DTEND:20261228T023000Z
+SUMMARY:애틀랜타 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

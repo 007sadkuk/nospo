@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:인터 밀란 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:7bc1c9d6e95377c35c1313324a47ce7692fc0c61@nospo
+DTSTAMP:20261122T194500Z
+DTSTART:20261122T194500Z
+DTEND:20261122T214500Z
+SUMMARY:아탈란타 vs 인터 밀란 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c7cd17059c4b006ca8942e3af25d5d7da5716fbd@nospo
+DTSTAMP:20261125T200000Z
+DTSTART:20261125T200000Z
+DTEND:20261125T220000Z
+SUMMARY:인터 밀란 vs 슈투트가르트 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0feea8807e8e729b44f8580e32b752092d612a13@nospo
+DTSTAMP:20261128T194500Z
+DTSTART:20261128T194500Z
+DTEND:20261128T214500Z
+SUMMARY:인터 밀란 vs 제노아 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:cc20a8aa31770b3301b0a3a2205b0d6ba3d39eb6@nospo
+DTSTAMP:20261205T170000Z
+DTSTART:20261205T170000Z
+DTEND:20261205T190000Z
+SUMMARY:프로시노네 vs 인터 밀란 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2316c8f92a49848bab4d9c7ba17358dc2749a9a@nospo
+DTSTAMP:20261205T170000Z
+DTSTART:20261205T170000Z
+DTEND:20261205T190000Z
+SUMMARY:Frosinone vs 인터 밀란 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1090bfa63cfe8df01489cc7e8b4eaa78c4e777f@nospo
+DTSTAMP:20261209T200000Z
+DTSTART:20261209T200000Z
+DTEND:20261209T220000Z
+SUMMARY:도르트문트 vs 인터 밀란 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:de5e5b1acf420f88070d69028f52b67158828d78@nospo
+DTSTAMP:20261213T140000Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:인터 밀란 vs 토리노 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dd1953d13a03f5001dc96abb165d666b1d4a7602@nospo
+DTSTAMP:20261218T194500Z
+DTSTART:20261218T194500Z
+DTEND:20261218T214500Z
+SUMMARY:레체 vs 인터 밀란 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

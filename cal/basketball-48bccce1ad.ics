@@ -1,0 +1,208 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:미네소타 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:176ced088a9c087211183bd95f38a189864d6e47@nospo
+DTSTAMP:20261124T003000Z
+DTSTART:20261124T003000Z
+DTEND:20261124T030000Z
+SUMMARY:브루클린 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ae94af1b9686f75cd99ea37f04dc150c0e15779a@nospo
+DTSTAMP:20261126T003000Z
+DTSTART:20261126T003000Z
+DTEND:20261126T030000Z
+SUMMARY:미네소타 vs 오클라호마시티 (NBA)
+LOCATION:Paycom Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ef75e3359efcd3270fed2c61de059c2fef77be56@nospo
+DTSTAMP:20261128T013000Z
+DTSTART:20261128T013000Z
+DTEND:20261128T040000Z
+SUMMARY:멤피스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ce2e22282f803e456cf6decc1b4b932b79d740fe@nospo
+DTSTAMP:20261130T020000Z
+DTSTART:20261130T020000Z
+DTEND:20261130T043000Z
+SUMMARY:미네소타 vs 새크라멘토 (NBA)
+LOCATION:Golden 1 Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dfb0930c86fd5ba6f6fb765e1ce689d67065652@nospo
+DTSTAMP:20261202T040000Z
+DTSTART:20261202T040000Z
+DTEND:20261202T063000Z
+SUMMARY:미네소타 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0ff2dc56e035d6848b57c6199c4e17123d86ec45@nospo
+DTSTAMP:20261203T033000Z
+DTSTART:20261203T033000Z
+DTEND:20261203T060000Z
+SUMMARY:미네소타 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:aed552f3d1d158de75ea3561fb7dde2d84285e0f@nospo
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T000000Z
+DTEND:20261207T023000Z
+SUMMARY:LA 클리퍼스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9dbe81d5a359d55b995d9e745d2e33d169ab84af@nospo
+DTSTAMP:20261211T030000Z
+DTSTART:20261211T030000Z
+DTEND:20261211T053000Z
+SUMMARY:미네소타 vs 새크라멘토 (NBA)
+LOCATION:Golden 1 Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0ad82d49c6b4e173d8694e33e1e62ae393ccc1fa@nospo
+DTSTAMP:20261213T020000Z
+DTSTART:20261213T020000Z
+DTEND:20261213T043000Z
+SUMMARY:미네소타 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e937feba1aa04d10f05169311a37c4c659f1cf36@nospo
+DTSTAMP:20261215T020000Z
+DTSTART:20261215T020000Z
+DTEND:20261215T043000Z
+SUMMARY:미네소타 vs 유타 (NBA)
+LOCATION:Delta Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:19dd3cadb0e88c1cc2b1c7c067c37eb29dcd75db@nospo
+DTSTAMP:20261217T023000Z
+DTSTART:20261217T023000Z
+DTEND:20261217T050000Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f441f99daf0edb8508d527ba2e7ac99256f7568@nospo
+DTSTAMP:20261217T024700Z
+DTSTART:20261217T024700Z
+DTEND:20261217T051700Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9077d69cb6d6134425cd3007230d92d6d744f0ab@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0b4257cccecb0adec6867f9a00251003cfa84fe@nospo
+DTSTAMP:20261222T010000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T033000Z
+SUMMARY:피닉스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ba7c778e9dcbab0213b3c79079fcdd9d5f5b66f2@nospo
+DTSTAMP:20261224T010000Z
+DTSTART:20261224T010000Z
+DTEND:20261224T033000Z
+SUMMARY:미네소타 vs 밀워키 (NBA)
+LOCATION:Fiserv Forum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2e79f4b17332bccff4047deb1e9ae370d81ef520@nospo
+DTSTAMP:20261226T010000Z
+DTSTART:20261226T010000Z
+DTEND:20261226T033000Z
+SUMMARY:오클라호마시티 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9dae10a44038806c286f388c74fb1f62c4b64af1@nospo
+DTSTAMP:20261228T013000Z
+DTSTART:20261228T013000Z
+DTEND:20261228T040000Z
+SUMMARY:미네소타 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2354073036b535cb7d547e202d2a93210e21b327@nospo
+DTSTAMP:20261229T033000Z
+DTSTART:20261229T033000Z
+DTEND:20261229T060000Z
+SUMMARY:미네소타 vs 덴버 (NBA)
+LOCATION:Ball Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

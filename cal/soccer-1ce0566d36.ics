@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stoke 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:db2ddc5f650e4cf44cef53bab4faaa2f00a5003a@nospo
+DTSTAMP:20261125T200000Z
+DTSTART:20261125T200000Z
+DTEND:20261125T220000Z
+SUMMARY:Stoke vs Millwall (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ff10d44990da171e4d85ff27f66e573dd1cd72e@nospo
+DTSTAMP:20261128T150000Z
+DTSTART:20261128T150000Z
+DTEND:20261128T170000Z
+SUMMARY:웨스트햄 vs Stoke (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7154d1ad1513d367fcdc02c29d5dcb66c15c1804@nospo
+DTSTAMP:20261205T150000Z
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+SUMMARY:Stoke vs QPR (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f60712ac4b17fe3e0f9908f8de0b7cf20c4a398a@nospo
+DTSTAMP:20261209T194500Z
+DTSTART:20261209T194500Z
+DTEND:20261209T214500Z
+SUMMARY:Lincoln City vs Stoke (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b3954499a97f7042abba86fac54e0ba6ec7004f0@nospo
+DTSTAMP:20261212T123000Z
+DTSTART:20261212T123000Z
+DTEND:20261212T143000Z
+SUMMARY:Stoke vs West Brom (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1a95b1c4a169293c5849750b1e8ec4bd3fbbfa1@nospo
+DTSTAMP:20261219T150000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T170000Z
+SUMMARY:번리 vs Stoke (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a843478bc310ecca49b6fcccffb3c4616a7486a8@nospo
+DTSTAMP:20261226T150000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:Stoke vs Wrexham (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

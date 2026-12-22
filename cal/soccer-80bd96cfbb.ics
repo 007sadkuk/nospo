@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Málaga 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:1864e68b00ed64910007c87970a5a3533601e5b5@nospo
+DTSTAMP:20261122T173000Z
+DTSTART:20261122T173000Z
+DTEND:20261122T193000Z
+SUMMARY:오사수나 vs Málaga (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f5f37d6ac22f96c1e9ac1c10437bd416d8c90e6@nospo
+DTSTAMP:20261128T151500Z
+DTSTART:20261128T151500Z
+DTEND:20261128T171500Z
+SUMMARY:Málaga vs 아틀레틱 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a9c2d4961b89dd3794b0314f793ffe553de6358b@nospo
+DTSTAMP:20261207T200000Z
+DTSTART:20261207T200000Z
+DTEND:20261207T220000Z
+SUMMARY:세비야 vs Málaga (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:02a273862edeeb45f3238ef1a8a3884b8fecd2c9@nospo
+DTSTAMP:20261212T173000Z
+DTSTART:20261212T173000Z
+DTEND:20261212T193000Z
+SUMMARY:Málaga vs 바르셀로나 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5f5f9fcceadf8cc7fbbb210a49f76f84ae7b118c@nospo
+DTSTAMP:20261220T130000Z
+DTSTART:20261220T130000Z
+DTEND:20261220T150000Z
+SUMMARY:라요 바예카노 vs Málaga (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

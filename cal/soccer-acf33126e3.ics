@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:페예노르트 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:859547f0a8cbccf29bf4514685e0ce8fd0740b37@nospo
+DTSTAMP:20261124T200000Z
+DTSTART:20261124T200000Z
+DTEND:20261124T220000Z
+SUMMARY:페예노르트 vs 포르투 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:8dc37d62a631c83aa439806e2761b374575d8338@nospo
+DTSTAMP:20261129T133000Z
+DTSTART:20261129T133000Z
+DTEND:20261129T153000Z
+SUMMARY:페예노르트 vs 아약스 (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ecbb6ab010ef61531c1cf3d11122c963588cb574@nospo
+DTSTAMP:20261205T153000Z
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+SUMMARY:Willem II vs 페예노르트 (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0b6d497a26b7907578e2153cfb11751d0641b86b@nospo
+DTSTAMP:20261208T174500Z
+DTSTART:20261208T174500Z
+DTEND:20261208T194500Z
+SUMMARY:비킹 vs 페예노르트 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0b6d497a26b7907578e2153cfb11751d0641b86b@nospo
+DTSTAMP:20261208T174500Z
+DTSTART:20261208T174500Z
+DTEND:20261208T194500Z
+SUMMARY:비킹 vs 페예노르트 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:47f92c08e4e0ba0080c37fa40038dd1de6ff9a00@nospo
+DTSTAMP:20261213T133000Z
+DTSTART:20261213T133000Z
+DTEND:20261213T153000Z
+SUMMARY:Groningen vs 페예노르트 (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a2d0d524ea4bf98e6bfc6e7b6edecf9a7f1db97c@nospo
+DTSTAMP:20261220T133000Z
+DTSTART:20261220T133000Z
+DTEND:20261220T153000Z
+SUMMARY:페예노르트 vs Twente (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

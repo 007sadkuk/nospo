@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lincoln City 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:0da7b79ac864c838827c3267773496e28310e64d@nospo
+DTSTAMP:20261124T194500Z
+DTSTART:20261124T194500Z
+DTEND:20261124T214500Z
+SUMMARY:Charlton vs Lincoln City (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7a1081facec68559baf654f39c5a3eae91713e37@nospo
+DTSTAMP:20261128T123000Z
+DTSTART:20261128T123000Z
+DTEND:20261128T143000Z
+SUMMARY:Lincoln City vs 울버햄튼 (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0ca5c71704fc57198c5cfaaf8ac41bab922b862@nospo
+DTSTAMP:20261205T150000Z
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+SUMMARY:Cardiff vs Lincoln City (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f60712ac4b17fe3e0f9908f8de0b7cf20c4a398a@nospo
+DTSTAMP:20261209T194500Z
+DTSTART:20261209T194500Z
+DTEND:20261209T214500Z
+SUMMARY:Lincoln City vs Stoke (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:57d25b7cb132bff7fb2c9c0095f9f03ec3f0174a@nospo
+DTSTAMP:20261213T140000Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:Lincoln City vs Norwich (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:41fad7e55785a9df97263b1ea891e6d625b285bf@nospo
+DTSTAMP:20261219T150000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T170000Z
+SUMMARY:더비 카운티 vs Lincoln City (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d8a7ecf6276b17eb8966a5bd36e8413209e57c6e@nospo
+DTSTAMP:20261226T150000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:Lincoln City vs West Brom (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

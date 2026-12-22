@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:인디애나 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:852770c5e696663534c163367b0ac1fb6268aee9@nospo
+DTSTAMP:20261123T010000Z
+DTSTART:20261123T010000Z
+DTEND:20261123T033000Z
+SUMMARY:인디애나 vs 뉴욕 (NBA)
+LOCATION:Madison Square Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dcb71e1a8a5448050a2bfd62552b0148381ecf05@nospo
+DTSTAMP:20261124T003000Z
+DTSTART:20261124T003000Z
+DTEND:20261124T030000Z
+SUMMARY:오클라호마시티 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6b4ec976e09799a86498efacde69b03208f0c315@nospo
+DTSTAMP:20261128T003000Z
+DTSTART:20261128T003000Z
+DTEND:20261128T030000Z
+SUMMARY:필라델피아 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f8dc43c833a3895552dd2d43d125939347c58db5@nospo
+DTSTAMP:20261129T010000Z
+DTSTART:20261129T010000Z
+DTEND:20261129T033000Z
+SUMMARY:인디애나 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:96303ac5e199701ead02acd6859e6dcfbfcb189a@nospo
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T000000Z
+DTEND:20261202T023000Z
+SUMMARY:인디애나 vs 클리블랜드 (NBA)
+LOCATION:Rocket Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d81fcb2812e26daceca14196a9f4dbfaf3e7d0ff@nospo
+DTSTAMP:20261203T010000Z
+DTSTART:20261203T010000Z
+DTEND:20261203T033000Z
+SUMMARY:인디애나 vs 애틀랜타 (NBA)
+LOCATION:State Farm Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f9b642a9cfe3060da6a6f4fa856fdd3a03505070@nospo
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T023000Z
+SUMMARY:마이애미 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:69e1e13e89a59e943ecd7b7fd48b4aa5fe3205c0@nospo
+DTSTAMP:20261211T000000Z
+DTSTART:20261211T000000Z
+DTEND:20261211T023000Z
+SUMMARY:인디애나 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6cf2f8b492d497159e1f5b9dba8853e10980f56d@nospo
+DTSTAMP:20261213T220000Z
+DTSTART:20261213T220000Z
+DTEND:20261214T003000Z
+SUMMARY:디트로이트 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e14e0ba8896fd57c82e999aad50f5925195a5696@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:골든스테이트 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b17aaeb416188b2b0a01ca0127ee7032911c2242@nospo
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T000000Z
+DTEND:20261218T023000Z
+SUMMARY:포틀랜드 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f3a7ea2b623c114fc732a69566bd9bc0a13bb745@nospo
+DTSTAMP:20261221T030000Z
+DTSTART:20261221T030000Z
+DTEND:20261221T053000Z
+SUMMARY:인디애나 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e030ce955417c872d4ce2b9dbf5c623e021219be@nospo
+DTSTAMP:20261222T030000Z
+DTSTART:20261222T030000Z
+DTEND:20261222T053000Z
+SUMMARY:인디애나 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c7b2d250f63674a2c948004b0ce876289aa1015e@nospo
+DTSTAMP:20261224T020000Z
+DTSTART:20261224T020000Z
+DTEND:20261224T043000Z
+SUMMARY:인디애나 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b1ff72ccb702d8f04b2b7478ea69408d510e0c46@nospo
+DTSTAMP:20261226T220000Z
+DTSTART:20261226T220000Z
+DTEND:20261227T003000Z
+SUMMARY:인디애나 vs 유타 (NBA)
+LOCATION:Delta Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b7a209e486163753c049b9928f215f57fc4c9d96@nospo
+DTSTAMP:20261228T010000Z
+DTSTART:20261228T010000Z
+DTEND:20261228T033000Z
+SUMMARY:인디애나 vs 덴버 (NBA)
+LOCATION:Ball Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

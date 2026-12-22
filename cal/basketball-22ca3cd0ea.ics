@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:포틀랜드 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:22bc6cd7e38ad61d23fa7fb0adea32fe71cca163@nospo
+DTSTAMP:20261124T000000Z
+DTSTART:20261124T000000Z
+DTEND:20261124T023000Z
+SUMMARY:포틀랜드 vs 필라델피아 (NBA)
+LOCATION:Xfinity Mobile Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7aba4d764a4f9dbf5af1e17f4d9a95f1f2187dad@nospo
+DTSTAMP:20261126T030000Z
+DTSTART:20261126T030000Z
+DTEND:20261126T053000Z
+SUMMARY:샌안토니오 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:05655fd49464d023d67513630858d047acb85427@nospo
+DTSTAMP:20261128T023000Z
+DTSTART:20261128T023000Z
+DTEND:20261128T050000Z
+SUMMARY:골든스테이트 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:268c00b27ef8ae9183a79dba0ecf11b991f9cfa1@nospo
+DTSTAMP:20261129T230000Z
+DTSTART:20261129T230000Z
+DTEND:20261130T013000Z
+SUMMARY:뉴올리언스 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dfb0930c86fd5ba6f6fb765e1ce689d67065652@nospo
+DTSTAMP:20261202T040000Z
+DTSTART:20261202T040000Z
+DTEND:20261202T063000Z
+SUMMARY:미네소타 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ed5916bbd8255fbcecb00d7ad5acdc5e29c8a656@nospo
+DTSTAMP:20261204T030000Z
+DTSTART:20261204T030000Z
+DTEND:20261204T053000Z
+SUMMARY:유타 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9e3cf5366c16bf14dc054d5789971d80ea52dec4@nospo
+DTSTAMP:20261206T030000Z
+DTSTART:20261206T030000Z
+DTEND:20261206T053000Z
+SUMMARY:멤피스 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:aeac689e5af84a6c6d42b0ec1747a015f840f3b5@nospo
+DTSTAMP:20261211T010000Z
+DTSTART:20261211T010000Z
+DTEND:20261211T033000Z
+SUMMARY:포틀랜드 vs 댈러스 (NBA)
+LOCATION:American Airlines Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4831e7f689d786ef0ca3fe540f2127825dffcf5c@nospo
+DTSTAMP:20261213T030000Z
+DTSTART:20261213T030000Z
+DTEND:20261213T053000Z
+SUMMARY:애틀랜타 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d5042c581e6c807817156e9ebda709ba2dba08c2@nospo
+DTSTAMP:20261216T040000Z
+DTSTART:20261216T040000Z
+DTEND:20261216T063000Z
+SUMMARY:덴버 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b17aaeb416188b2b0a01ca0127ee7032911c2242@nospo
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T000000Z
+DTEND:20261218T023000Z
+SUMMARY:포틀랜드 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5447ca8bd65f8f4875a77783d11c6c492e0da9b2@nospo
+DTSTAMP:20261219T230000Z
+DTSTART:20261219T230000Z
+DTEND:20261220T013000Z
+SUMMARY:포틀랜드 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c886ba8e41b7f3791b11a83f923a6a6318ed63f3@nospo
+DTSTAMP:20261222T003000Z
+DTSTART:20261222T003000Z
+DTEND:20261222T030000Z
+SUMMARY:포틀랜드 vs 브루클린 (NBA)
+LOCATION:Barclays Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:ccb150c05dfda0eeb9fb6d1884a2ef039a0ab1cb@nospo
+DTSTAMP:20261224T003000Z
+DTSTART:20261224T003000Z
+DTEND:20261224T030000Z
+SUMMARY:포틀랜드 vs 보스턴 (NBA)
+LOCATION:TD Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a235a427d8dc98fa05eb5c6d3a2e02a534895776@nospo
+DTSTAMP:20261226T180000Z
+DTSTART:20261226T180000Z
+DTEND:20261226T203000Z
+SUMMARY:포틀랜드 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:87e1639fdd48f5894a0bd2580a6a1260a41e8a21@nospo
+DTSTAMP:20261228T000000Z
+DTSTART:20261228T000000Z
+DTEND:20261228T023000Z
+SUMMARY:포틀랜드 vs 디트로이트 (NBA)
+LOCATION:Little Caesars Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

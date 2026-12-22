@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:입스위치 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:06423f392669f3257d42a03c4788cdac19f4fcef@nospo
+DTSTAMP:20261128T173000Z
+DTSTART:20261128T173000Z
+DTEND:20261128T193000Z
+SUMMARY:입스위치 vs 아스톤 빌라 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d0bd61fb3936007a0361196bf7ed81a9b3b8aa1@nospo
+DTSTAMP:20261201T200000Z
+DTSTART:20261201T200000Z
+DTEND:20261201T220000Z
+SUMMARY:코번트리 vs 입스위치 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a04c6124b6a3014fab494561453b52aa20f1e3ba@nospo
+DTSTAMP:20261201T200000Z
+DTSTART:20261201T200000Z
+DTEND:20261201T220000Z
+SUMMARY:Coventry City vs 입스위치 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:122203fe541a57b2a901e29ee2075009b71ffd81@nospo
+DTSTAMP:20261205T150000Z
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+SUMMARY:리즈 vs 입스위치 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2e3f20b2180c64751c7e75e5cb8b5a886083d80d@nospo
+DTSTAMP:20261212T150000Z
+DTSTART:20261212T150000Z
+DTEND:20261212T170000Z
+SUMMARY:입스위치 vs 뉴캐슬 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:56e31710fb816e2d0829bff8968989cf654d2a40@nospo
+DTSTAMP:20261220T140000Z
+DTSTART:20261220T140000Z
+DTEND:20261220T160000Z
+SUMMARY:브라이튼 vs 입스위치 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:48aec3ed333715a93b2ece0c256cdbad9d4b71ce@nospo
+DTSTAMP:20261226T150000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:입스위치 vs 브렌트포드 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

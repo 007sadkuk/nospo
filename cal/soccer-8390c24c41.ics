@@ -1,0 +1,100 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:리버풀 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4d9c68f7af62179cdaac07976f2f174f2dd90889@nospo
+DTSTAMP:20261122T163000Z
+DTSTART:20261122T163000Z
+DTEND:20261122T183000Z
+SUMMARY:리버풀 vs 맨유 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9c43ab83a3020806570dba2c73ab961b3d83582b@nospo
+DTSTAMP:20261125T200000Z
+DTSTART:20261125T200000Z
+DTEND:20261125T220000Z
+SUMMARY:브뤼헤 vs 리버풀 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:654d563423772bed4e815385241c3dba020e9257@nospo
+DTSTAMP:20261129T120000Z
+DTSTART:20261129T120000Z
+DTEND:20261129T140000Z
+SUMMARY:에버턴 vs 리버풀 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:17c92b7d9b246c234f46ebe7827b1e66494ef9e3@nospo
+DTSTAMP:20261202T193000Z
+DTSTART:20261202T193000Z
+DTEND:20261202T213000Z
+SUMMARY:리버풀 vs 선덜랜드 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a5f700a9dba04c3b275448f533ab538502455490@nospo
+DTSTAMP:20261205T123000Z
+DTSTART:20261205T123000Z
+DTEND:20261205T143000Z
+SUMMARY:첼시 vs 리버풀 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:68ec0c75f8b84807ae8d29b2f5320c2efb0cb180@nospo
+DTSTAMP:20261209T200000Z
+DTSTART:20261209T200000Z
+DTEND:20261209T220000Z
+SUMMARY:리버풀 vs 포르투 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:da2c8bfde5f4cbaff01aed814c1993450ae83cb1@nospo
+DTSTAMP:20261212T150000Z
+DTSTART:20261212T150000Z
+DTEND:20261212T170000Z
+SUMMARY:리버풀 vs 리즈 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a37f572da4397d3bed5df1278f2f5e12cd7a8860@nospo
+DTSTAMP:20261219T173000Z
+DTSTART:20261219T173000Z
+DTEND:20261219T193000Z
+SUMMARY:리버풀 vs 토트넘 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4aaf59adbe581f55cf3ca8452752f251170b2022@nospo
+DTSTAMP:20261226T173000Z
+DTSTART:20261226T173000Z
+DTEND:20261226T193000Z
+SUMMARY:헐 시티 vs 리버풀 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

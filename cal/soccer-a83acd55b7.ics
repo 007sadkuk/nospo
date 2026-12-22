@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Den Haag 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:c51e806e1c2e9eac0694d7d19e57aabfda9d3a20@nospo
+DTSTAMP:20261122T133000Z
+DTSTART:20261122T133000Z
+DTEND:20261122T153000Z
+SUMMARY:아약스 vs Den Haag (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c04f741277ca6ca320d13f9bd52c6a46a8dee938@nospo
+DTSTAMP:20261129T111500Z
+DTSTART:20261129T111500Z
+DTEND:20261129T131500Z
+SUMMARY:Den Haag vs Utrecht (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4832a3aa5412d8a989505279c9e75e8152987f4d@nospo
+DTSTAMP:20261213T133000Z
+DTSTART:20261213T133000Z
+DTEND:20261213T153000Z
+SUMMARY:Willem II vs Den Haag (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c4040b9aa53fc7aa208ec8b6719ab26a22d0ba24@nospo
+DTSTAMP:20261220T111500Z
+DTSTART:20261220T111500Z
+DTEND:20261220T131500Z
+SUMMARY:NEC vs Den Haag (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

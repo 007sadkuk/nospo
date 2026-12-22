@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LA 클리퍼스 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:d83c65598f3e910c07339966847cb64055e03565@nospo
+DTSTAMP:20261124T013000Z
+DTSTART:20261124T013000Z
+DTEND:20261124T040000Z
+SUMMARY:LA 클리퍼스 vs 휴스턴 (NBA)
+LOCATION:Toyota Center (Houston)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9765121c8577ebd0481e2412167aa6b65b80b7c5@nospo
+DTSTAMP:20261126T010000Z
+DTSTART:20261126T010000Z
+DTEND:20261126T033000Z
+SUMMARY:LA 클리퍼스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:315af1ea42d37d30b7341e9316f30fa2a74ee8c9@nospo
+DTSTAMP:20261128T023000Z
+DTSTART:20261128T023000Z
+DTEND:20261128T050000Z
+SUMMARY:뉴올리언스 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4660907be8b7999a3fc2e56bfcffdaf756f6cd56@nospo
+DTSTAMP:20261130T013000Z
+DTSTART:20261130T013000Z
+DTEND:20261130T040000Z
+SUMMARY:LA 클리퍼스 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b403a37142bb8aa20e3e6d056ec5367a72518fcb@nospo
+DTSTAMP:20261202T020000Z
+DTSTART:20261202T020000Z
+DTEND:20261202T043000Z
+SUMMARY:LA 클리퍼스 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0ff2dc56e035d6848b57c6199c4e17123d86ec45@nospo
+DTSTAMP:20261203T033000Z
+DTSTART:20261203T033000Z
+DTEND:20261203T060000Z
+SUMMARY:미네소타 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:aed552f3d1d158de75ea3561fb7dde2d84285e0f@nospo
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T000000Z
+DTEND:20261207T023000Z
+SUMMARY:LA 클리퍼스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:26a05831aef251a8f9fa8af98acd10b01d912715@nospo
+DTSTAMP:20261211T033000Z
+DTSTART:20261211T033000Z
+DTEND:20261211T060000Z
+SUMMARY:휴스턴 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:71365a4847ae1679ab62953917f91d257097aebb@nospo
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T000000Z
+DTEND:20261214T023000Z
+SUMMARY:LA 클리퍼스 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:251f7180db6d5f6b222c04004c25774c91867687@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:LA 클리퍼스 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:16bc48d1afedd1d702ac44004944ba9289a4a1d0@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:LA 클리퍼스 vs 마이애미 (NBA)
+LOCATION:Kaseya Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f3a7ea2b623c114fc732a69566bd9bc0a13bb745@nospo
+DTSTAMP:20261221T030000Z
+DTSTART:20261221T030000Z
+DTEND:20261221T053000Z
+SUMMARY:인디애나 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7adb2aee32830e44cfcbbca464b8f6bf726302d7@nospo
+DTSTAMP:20261222T033000Z
+DTSTART:20261222T033000Z
+DTEND:20261222T060000Z
+SUMMARY:덴버 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:28e0471c856dbc51e997c233bad97a1f053b018d@nospo
+DTSTAMP:20261224T033000Z
+DTSTART:20261224T033000Z
+DTEND:20261224T060000Z
+SUMMARY:골든스테이트 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:30446a922cb49e95d98b2dcc164b3220d0113409@nospo
+DTSTAMP:20261227T033000Z
+DTSTART:20261227T033000Z
+DTEND:20261227T060000Z
+SUMMARY:멤피스 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:feca0598ef36b3880a0b658d5097a45d4fdbc492@nospo
+DTSTAMP:20261228T020000Z
+DTSTART:20261228T020000Z
+DTEND:20261228T043000Z
+SUMMARY:필라델피아 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

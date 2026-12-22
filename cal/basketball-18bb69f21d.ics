@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LA 레이커스 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ce983374e0041b41a81573ac18d547fcaec998a8@nospo
+DTSTAMP:20261124T030000Z
+DTSTART:20261124T030000Z
+DTEND:20261124T053000Z
+SUMMARY:유타 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a377393c9ba511518d7168d3a9bc28ef80dda48@nospo
+DTSTAMP:20261128T023000Z
+DTSTART:20261128T023000Z
+DTEND:20261128T050000Z
+SUMMARY:LA 레이커스 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e28a0f62a4159bf7b4145ab5a5b3fa25b2ac7717@nospo
+DTSTAMP:20261129T210000Z
+DTSTART:20261129T210000Z
+DTEND:20261129T233000Z
+SUMMARY:LA 레이커스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:405635b0283d5276b79a2b6d704d92cc7c0012ca@nospo
+DTSTAMP:20261201T003000Z
+DTSTART:20261201T003000Z
+DTEND:20261201T030000Z
+SUMMARY:LA 레이커스 vs 휴스턴 (NBA)
+LOCATION:Toyota Center (Houston)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:cf63db47f73d0854e90c16b07e7ba249b7fa790f@nospo
+DTSTAMP:20261203T010000Z
+DTSTART:20261203T010000Z
+DTEND:20261203T033000Z
+SUMMARY:LA 레이커스 vs 뉴올리언스 (NBA)
+LOCATION:Smoothie King Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2aab948dd88210456d32d48bcd335179f7dda577@nospo
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T000000Z
+DTEND:20261207T023000Z
+SUMMARY:LA 레이커스 vs 오클라호마시티 (NBA)
+LOCATION:Paycom Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f5da37a6b94e33275dabb93baffbab51f11af83f@nospo
+DTSTAMP:20261211T030000Z
+DTSTART:20261211T030000Z
+DTEND:20261211T053000Z
+SUMMARY:유타 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b32aa47c02db9c49d352d6c7e96f45df33a58241@nospo
+DTSTAMP:20261215T030000Z
+DTSTART:20261215T030000Z
+DTEND:20261215T053000Z
+SUMMARY:뉴올리언스 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:19dd3cadb0e88c1cc2b1c7c067c37eb29dcd75db@nospo
+DTSTAMP:20261217T023000Z
+DTSTART:20261217T023000Z
+DTEND:20261217T050000Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f441f99daf0edb8508d527ba2e7ac99256f7568@nospo
+DTSTAMP:20261217T024700Z
+DTSTART:20261217T024700Z
+DTEND:20261217T051700Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9077d69cb6d6134425cd3007230d92d6d744f0ab@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:LA 레이커스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b7c80db67a4a05031c3432bfdb7808df694a9189@nospo
+DTSTAMP:20261220T020000Z
+DTSTART:20261220T020000Z
+DTEND:20261220T043000Z
+SUMMARY:LA 레이커스 vs 덴버 (NBA)
+LOCATION:Ball Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e030ce955417c872d4ce2b9dbf5c623e021219be@nospo
+DTSTAMP:20261222T030000Z
+DTSTART:20261222T030000Z
+DTEND:20261222T053000Z
+SUMMARY:인디애나 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c7cd76055b9c5ba571032f2715701f99bcc7cfff@nospo
+DTSTAMP:20261224T030000Z
+DTSTART:20261224T030000Z
+DTEND:20261224T053000Z
+SUMMARY:덴버 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dc39c6637b5f3afbdb00d86759257602a74f07d2@nospo
+DTSTAMP:20261225T220000Z
+DTSTART:20261225T220000Z
+DTEND:20261226T003000Z
+SUMMARY:필라델피아 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbded241388ede3daccdad877112d059524b87d2@nospo
+DTSTAMP:20261228T020000Z
+DTSTART:20261228T020000Z
+DTEND:20261228T043000Z
+SUMMARY:멤피스 vs LA 레이커스 (NBA)
+LOCATION:crypto.com Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

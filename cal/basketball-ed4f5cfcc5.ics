@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:골든스테이트 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:64f53e77e7c778f214a534de029283a902ff0310@nospo
+DTSTAMP:20261123T013000Z
+DTSTART:20261123T013000Z
+DTEND:20261123T040000Z
+SUMMARY:보스턴 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a252d32bdc56fa40b618875b7000b4876c8f4aec@nospo
+DTSTAMP:20261126T030000Z
+DTSTART:20261126T030000Z
+DTEND:20261126T053000Z
+SUMMARY:새크라멘토 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:05655fd49464d023d67513630858d047acb85427@nospo
+DTSTAMP:20261128T023000Z
+DTSTART:20261128T023000Z
+DTEND:20261128T050000Z
+SUMMARY:골든스테이트 vs 포틀랜드 (NBA)
+LOCATION:Moda Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4660907be8b7999a3fc2e56bfcffdaf756f6cd56@nospo
+DTSTAMP:20261130T013000Z
+DTSTART:20261130T013000Z
+DTEND:20261130T040000Z
+SUMMARY:LA 클리퍼스 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:693090626012e163772a1c776ab5b241403cbbbb@nospo
+DTSTAMP:20261202T030000Z
+DTSTART:20261202T030000Z
+DTEND:20261202T053000Z
+SUMMARY:유타 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7fec508423e7f7ad9fef817511e5b621dd8f984c@nospo
+DTSTAMP:20261208T010000Z
+DTSTART:20261208T010000Z
+DTEND:20261208T033000Z
+SUMMARY:골든스테이트 vs 뉴올리언스 (NBA)
+LOCATION:Smoothie King Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2bad6808dbc753b7e75093c23d324f13ff82d41e@nospo
+DTSTAMP:20261211T030000Z
+DTSTART:20261211T030000Z
+DTEND:20261211T053000Z
+SUMMARY:덴버 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:3c6b8d7a520158ed6789b49a23c0495530882d56@nospo
+DTSTAMP:20261213T010000Z
+DTSTART:20261213T010000Z
+DTEND:20261213T033000Z
+SUMMARY:골든스테이트 vs 클리블랜드 (NBA)
+LOCATION:Rocket Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7cb47439d5cdc99cc5678c7bb217d3d64161ea78@nospo
+DTSTAMP:20261215T010000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T033000Z
+SUMMARY:골든스테이트 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e14e0ba8896fd57c82e999aad50f5925195a5696@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:골든스테이트 vs 인디애나 (NBA)
+LOCATION:Gainbridge Fieldhouse
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6bf0282a21ef77eac4e3bb6eaf84b1e6ec9842c9@nospo
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T000000Z
+DTEND:20261219T023000Z
+SUMMARY:골든스테이트 vs 토론토 (NBA)
+LOCATION:Scotiabank Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:984a2d136553bff26bbca0dd8fc580eb01391753@nospo
+DTSTAMP:20261221T010000Z
+DTSTART:20261221T010000Z
+DTEND:20261221T033000Z
+SUMMARY:골든스테이트 vs 밀워키 (NBA)
+LOCATION:Fiserv Forum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:32aea9ff00f41d16026c41e8f6872d3581853cb0@nospo
+DTSTAMP:20261223T033000Z
+DTSTART:20261223T033000Z
+DTEND:20261223T060000Z
+SUMMARY:댈러스 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:28e0471c856dbc51e997c233bad97a1f053b018d@nospo
+DTSTAMP:20261224T033000Z
+DTSTART:20261224T033000Z
+DTEND:20261224T060000Z
+SUMMARY:골든스테이트 vs LA 클리퍼스 (NBA)
+LOCATION:Intuit Dome
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d991c7f29cb4468879f7cf608ea444964be9706b@nospo
+DTSTAMP:20261226T033000Z
+DTSTART:20261226T033000Z
+DTEND:20261226T060000Z
+SUMMARY:덴버 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9dae10a44038806c286f388c74fb1f62c4b64af1@nospo
+DTSTAMP:20261228T013000Z
+DTSTART:20261228T013000Z
+DTEND:20261228T040000Z
+SUMMARY:미네소타 vs 골든스테이트 (NBA)
+LOCATION:Chase Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9c1a8e1195d171e6d989c118c4d2ceec1eb1cbc2@nospo
+DTSTAMP:20261229T020000Z
+DTSTART:20261229T020000Z
+DTEND:20261229T043000Z
+SUMMARY:골든스테이트 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

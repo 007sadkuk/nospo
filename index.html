@@ -556,6 +556,21 @@ body > div.wrap::before { display: none; }
 .row .lg { flex-wrap: wrap; row-gap: 2px; }
 .row .lg > span { flex-shrink: 0; }
 .qsug .qchip i { font-style: normal; font-size: 12.5px; font-weight: 600; color: #555; }
+/* 나중에 보기 버튼(목록 리그 줄 오른쪽) */
+.row .btns .lat { height: 30px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.35); }
+.row .btns .lat[aria-pressed="true"] { background: #FFE14D; box-shadow: none; }
+/* 내 팀 칸: 캘린더에 넣기 */
+.sec-h .calbtn { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 700; }
+.calsheet { background: #fff; color: #111; box-shadow: 0 0 0 100vmax rgba(0,0,0,.5); max-height: 80vh; overflow-y: auto; }
+.calrow .tb { width: 32px; height: 32px; flex: 0 0 32px; padding: 0; font-size: 9.5px; }
+.calsheet b { font-size: 18px; } .calsheet p { font-size: 14.5px; color: #333; line-height: 1.5; }
+.calrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #e6e6e6; }
+.calrow > span { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 800; }
+.calrow > span i { font-style: normal; font-size: 12.5px; font-weight: 600; color: #555; margin-left: 6px; }
+.calrow a { height: 36px; padding: 0 12px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 700; background: #111; color: #fff; text-decoration: none; }
+.calrow a + a { background: #fff; color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+.calsheet .calnone { font-size: 13px; color: #555; }
+.calsheet .x { width: 100%; align-self: stretch; height: 44px; border-radius: 12px; background: #f1f1f1; font-weight: 700; font-size: 15px; color: #111; }
 </style>
 </head>
 <body>
@@ -596,6 +611,7 @@ body > div.wrap::before { display: none; }
 </main>
 
 <div class="cbox" id="cbox" role="dialog" aria-labelledby="cTitle" hidden><b id="cTitle"></b><p>아래 주소로 메일을 보내주세요. 보통 2~3일 안에 답장해요.</p><span class="mail" id="cMail"></span><div class="acts"><button class="copy" id="cCopy">주소 복사</button><a class="open" id="cOpen">메일 앱 열기</a><button class="x" id="cX">닫기</button></div></div>
+<div class="cbox calsheet" id="calSheet" role="dialog" aria-label="캘린더에 넣기" hidden></div>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <div class="p-bar">
     <button class="p-ico" id="pClose" aria-label="목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -674,6 +690,10 @@ const watched = new Set(store.get('nospo.watched', []));
 const favs = new Set(store.get('nospo.fav', []));
 const isFavTeam = t => favs.has(t);
 const isFav = m => m.teams.split(' vs ').some(isFavTeam);
+// 나중에 보기 (경기 id, 이 기기에만 저장). 영상을 끝까지 보면 자동으로 빠짐
+const later = new Set(store.get('nospo.later', []));
+const saveLater = () => store.set('nospo.later', [...later].slice(-100));
+const LATER_BTN = m => `<button class="lat" data-later="${esc(m.id)}" aria-pressed="${later.has(m.id)}" aria-label="나중에 보기${later.has(m.id) ? '에서 빼기' : '에 담기'}">${later.has(m.id) ? '✓ 담음' : '+ 나중에'}</button>`;
 const STAR = t => isFavTeam(t) ? '<span class="star" aria-label="내 팀">★</span>' : '';
 // 이어보기 위치 {영상id: 초}
 const pos = store.get('nospo.pos', {});
@@ -801,8 +821,10 @@ function render() {
     const [a, b = ''] = g.teams.split(' vs ');
     return `<div class="row up"><div class="when"><b>${soonDay(g.date)}</b><span>${g.time}</span></div><div class="teams"><div class="lg"><span class="si">${SICON[g.sport] || ''}</span>${esc(g.league)}</div><div class="vs-line">${esc(a)}${STAR(a)}${b ? ` <i>vs</i> ${esc(b)}${STAR(b)}` : ''}</div></div></div>`;
   }).join('')}</div></section>` : '';
-  const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
-  $('main').innerHTML = installHtml() + range + bar + favSec + hero + `<div class="in-list-ad">${AD_PUBLIC}</div>` + soonSec + [...days].map(([d, ms]) => {
+  const favSec = mine.length ? `<section><h2 class="sec-h"><b>내 팀</b><span>${esc([...favs].filter(t => inSport.some(m => m.teams.split(' vs ').includes(t))).join(', '))}</span><button class="calbtn" id="calAdd">캘린더에 넣기</button></h2><div class="list">${mine.map(m => rowHtml(m)).join('')}</div></section>` : '';
+  const lat = pickDate ? [] : data.filter(m => later.has(m.id)).sort((a, b) => b.date.localeCompare(a.date));
+  const latSec = lat.length ? `<section><h2 class="sec-h"><b>나중에 보기</b><span>${lat.length}경기</span></h2><div class="list">${lat.map(m => rowHtml(m, m.sport !== sport)).join('')}</div></section>` : '';
+  $('main').innerHTML = installHtml() + range + bar + latSec + favSec + hero + `<div class="in-list-ad">${AD_PUBLIC}</div>` + soonSec + [...days].map(([d, ms]) => {
     const lab = dayLabel(d);
     return `<section><h2 class="sec-h"><b>${lab.name}</b><span>${lab.code}</span></h2><div class="list">${ms.map(m => rowHtml(m)).join('')}</div></section>`;
   }).join('') + (older ? `<button class="moreall" id="moreOld">이전 경기 더 보기 <span>${older}</span></button>` : '') + `<div class="in-list-ad">${AD_SIUME}</div><div class="foot-links"><a href="${CONTACT}" data-c="건의">건의하기</a><a href="${CONTACT_BIZ}" data-c="협업 문의">협업 문의</a></div><p class="foot">공식 유튜브 채널 영상만 모아요 · 15분마다 업데이트</p>`;
@@ -893,7 +915,7 @@ function rowHtml(m, withSport) {
       <div class="tm">${badge(a)}<span>${esc(a)}${STAR(a)}</span></div>
       <div class="tm">${badge(b)}<span>${esc(b)}${STAR(b)}</span></div>
     </div>
-    <div class="right btns">${rowBtns(m)}</div>
+    <div class="right btns">${rowBtns(m)}${LATER_BTN(m)}</div>
   </article>`;
 }
 
@@ -941,6 +963,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('#moreOld')) { span += RECENT_DAYS; render(); return; }
   const chip = e.target.closest('.chip');
   if (chip) { league = chip.dataset.league; render(); return; }
+  const lb = e.target.closest('[data-later]');
+  if (lb) { const id = lb.dataset.later; later.has(id) ? later.delete(id) : later.add(id); saveLater(); toast(later.has(id) ? '나중에 보기에 담았어요. 목록 맨 위에 있어요' : '나중에 보기에서 뺐어요'); render(); return; }
+  if (e.target.closest('#calAdd')) { openCal(); return; }
   const p = e.target.closest('[data-play]');
   if (p) {
     const m = data.find(x => x.id === p.dataset.play);
@@ -992,7 +1017,7 @@ function onState(e) {
     shield(`<button class="big" id="resume" aria-label="계속 보기">${PLAY_ICON}</button><p>일시정지 · 추천 영상은 가려 뒀어요</p>`);
     $('resume').onclick = () => { shield(''); yt.playVideo(); };
   } else if (e.data === S.ENDED) {
-    if (current) { delete pos[current.v.id]; savePos(); }
+    if (current) { delete pos[current.v.id]; savePos(); if (later.delete(current.match?.id)) saveLater(); }
     const next = nextGame();
     shield(next
       ? `<p>게임 ${current.n} 끝</p><button class="p-btn" id="goNext">게임 ${next.n} 보기</button>`
@@ -1014,7 +1039,9 @@ function afterOpen(m, v) {
 }
 function favButtons(m) {
   const ts = m.teams.split(' vs ').filter(Boolean);
-  $('pFavs').innerHTML = '<span>내 팀으로 저장하면 목록 맨 위에 모여요</span>' + ts.map(t => `<button class="p-btn fav" data-team="${esc(t)}" aria-pressed="${isFavTeam(t)}">${isFavTeam(t) ? '★' : '☆'} ${esc(t)}</button>`).join('');
+  $('pFavs').innerHTML = '<span>내 팀으로 저장하면 목록 맨 위에 모여요</span>' + ts.map(t => `<button class="p-btn fav" data-team="${esc(t)}" aria-pressed="${isFavTeam(t)}">${isFavTeam(t) ? '★' : '☆'} ${esc(t)}</button>`).join('')
+    + `<button class="p-btn" id="pLater" aria-pressed="${later.has(m.id)}">${later.has(m.id) ? '✓ 나중에 보기에 담음' : '+ 나중에 보기'}</button>`;
+  $('pLater').onclick = () => { later.has(m.id) ? later.delete(m.id) : later.add(m.id); saveLater(); favButtons(m); };
   $('pFavs').querySelectorAll('[data-team]').forEach(b => b.onclick = () => {
     const t = b.dataset.team;
     favs.has(t) ? favs.delete(t) : favs.add(t);
@@ -1031,6 +1058,20 @@ setInterval(() => {
   $('pPlay').textContent = st === 1 || st === 3 ? '일시정지' : '재생';
   if (st === 1 && ++tick % 5 === 0 && t > 20) { pos[current.v.id] = Math.floor(t); savePos(); }
 }, 1000);
+// 내 팀 경기 일정을 휴대폰 캘린더에 구독 (cal/index.json: 봇이 15분마다 만듦)
+let calIdx = null;
+async function openCal() {
+  if (!calIdx) { try { calIdx = await (await fetch('cal/index.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch { calIdx = {}; } }
+  const host = location.host, list = [];
+  for (const t of favs) for (const sp of Object.keys(SPORTS)) { const f = calIdx[sp + '|' + t]; if (f) list.push({ t, sp, f }); }
+  const none = [...favs].filter(t => !list.some(x => x.t === t));
+  $('calSheet').innerHTML = `<b>내 팀 경기 일정을 캘린더에</b><p>한 번 넣으면 새 경기가 생길 때마다 캘린더가 알아서 업데이트돼요. 결과는 안 들어가요.</p>`
+    + list.map(x => { const w = `webcal://${host}/cal/${x.f}`; return `<div class="calrow">${badge(x.t)}<span>${esc(x.t)}<i>${SPORTS[x.sp].name}</i></span><a href="${w}">아이폰</a><a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">구글</a></div>`; }).join('')
+    + (none.length ? `<p class="calnone">${esc(none.join(', '))}: 아직 일정 정보가 없어요</p>` : '')
+    + `<button class="x" id="calX">닫기</button>`;
+  $('calSheet').hidden = false;
+  $('calX').onclick = () => { $('calSheet').hidden = true; };
+}
 function markWatched(id) { watched.add(id); store.set('nospo.watched', [...watched].slice(-500)); }
 let pushed = false;
 function show(m, title) {

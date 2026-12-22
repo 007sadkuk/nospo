@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:시카고 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:26289c1ac91c1c0a828e8983114e8d8a426600dc@nospo
+DTSTAMP:20261123T000000Z
+DTSTART:20261123T000000Z
+DTEND:20261123T023000Z
+SUMMARY:덴버 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:03116b099c8e8ee7fb34ab912895b4ca372ee8ea@nospo
+DTSTAMP:20261124T010000Z
+DTSTART:20261124T010000Z
+DTEND:20261124T033000Z
+SUMMARY:클리블랜드 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:79562b2912d60096e560a669ab19589f84984208@nospo
+DTSTAMP:20261126T000000Z
+DTSTART:20261126T000000Z
+DTEND:20261126T023000Z
+SUMMARY:시카고 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:f8dc43c833a3895552dd2d43d125939347c58db5@nospo
+DTSTAMP:20261129T010000Z
+DTSTART:20261129T010000Z
+DTEND:20261129T033000Z
+SUMMARY:인디애나 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d040315b9c27db3be87a07aea1bc58a91ac37ccb@nospo
+DTSTAMP:20261202T010000Z
+DTSTART:20261202T010000Z
+DTEND:20261202T033000Z
+SUMMARY:뉴욕 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:58f5020136384cc399e6d29faf4b552555888a4f@nospo
+DTSTAMP:20261204T010000Z
+DTSTART:20261204T010000Z
+DTEND:20261204T033000Z
+SUMMARY:클리블랜드 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:3c5fc80da5ef7ad8bd29121d369153bb6e410d80@nospo
+DTSTAMP:20261208T010000Z
+DTSTART:20261208T010000Z
+DTEND:20261208T033000Z
+SUMMARY:브루클린 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:599c056ac2b396d9f22c824eb602b0a3d4b244f7@nospo
+DTSTAMP:20261211T000000Z
+DTSTART:20261211T000000Z
+DTEND:20261211T023000Z
+SUMMARY:시카고 vs 올랜도 (NBA)
+LOCATION:Kia Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c698cbcc1c81e7e622058cb029691b530ea344c2@nospo
+DTSTAMP:20261213T230000Z
+DTSTART:20261213T230000Z
+DTEND:20261214T013000Z
+SUMMARY:휴스턴 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:08bb5b28f4145ccba258d35e8975311749160616@nospo
+DTSTAMP:20261215T010000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T033000Z
+SUMMARY:마이애미 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:26924075f63183e29d5fbae44a7a55fabae1a185@nospo
+DTSTAMP:20261217T010000Z
+DTSTART:20261217T010000Z
+DTEND:20261217T033000Z
+SUMMARY:유타 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ff5dcec90b6b06abbb0ce03f2a0be16085dfa7@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:시카고 vs 샌안토니오 (NBA)
+LOCATION:Frost Bank Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:3e31d41facad4a30ce13c4d706b1c385db727118@nospo
+DTSTAMP:20261220T010000Z
+DTSTART:20261220T010000Z
+DTEND:20261220T033000Z
+SUMMARY:시카고 vs 댈러스 (NBA)
+LOCATION:American Airlines Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4ca1419f5df021006297b5a986cb0920de2e690f@nospo
+DTSTAMP:20261222T003000Z
+DTSTART:20261222T003000Z
+DTEND:20261222T030000Z
+SUMMARY:시카고 vs 마이애미 (NBA)
+LOCATION:Kaseya Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:4ba44cd2ae48ca7cef06784a2e100b80acd3fd11@nospo
+DTSTAMP:20261224T003000Z
+DTSTART:20261224T003000Z
+DTEND:20261224T030000Z
+SUMMARY:시카고 vs 마이애미 (NBA)
+LOCATION:Kaseya Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:2e9e161fe21f5ff8de9fb0f1f3181245cf32bd96@nospo
+DTSTAMP:20261227T010000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T033000Z
+SUMMARY:디트로이트 vs 시카고 (NBA)
+LOCATION:United Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Twente 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ceb344b3d479ec114fe1018831cfd5d4c0eeda9c@nospo
+DTSTAMP:20261122T111500Z
+DTSTART:20261122T111500Z
+DTEND:20261122T131500Z
+SUMMARY:Twente vs Willem II (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:3d558b31ef1bb8fb8d068cd0fd945b5e07c1b8af@nospo
+DTSTAMP:20261129T190000Z
+DTSTART:20261129T190000Z
+DTEND:20261129T210000Z
+SUMMARY:NEC vs Twente (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a2ea993d9768f48a3a3387f79c833052960861ba@nospo
+DTSTAMP:20261206T133000Z
+DTSTART:20261206T133000Z
+DTEND:20261206T153000Z
+SUMMARY:Go Ahead vs Twente (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a2d0d524ea4bf98e6bfc6e7b6edecf9a7f1db97c@nospo
+DTSTAMP:20261220T133000Z
+DTSTART:20261220T133000Z
+DTEND:20261220T153000Z
+SUMMARY:페예노르트 vs Twente (에레디비시)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

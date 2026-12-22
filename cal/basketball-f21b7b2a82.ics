@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:샬럿 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:d1e4f598a88a0849196431ee869b0939ba66e79f@nospo
+DTSTAMP:20261124T000000Z
+DTSTART:20261124T000000Z
+DTEND:20261124T023000Z
+SUMMARY:멤피스 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:79562b2912d60096e560a669ab19589f84984208@nospo
+DTSTAMP:20261126T000000Z
+DTSTART:20261126T000000Z
+DTEND:20261126T023000Z
+SUMMARY:시카고 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:40bffbfd41f1c24115da83076593a73145bad8bb@nospo
+DTSTAMP:20261128T230000Z
+DTSTART:20261128T230000Z
+DTEND:20261129T013000Z
+SUMMARY:브루클린 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dc44566cf6597ca456f3b6dd1ca95825e2c737f3@nospo
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T000000Z
+DTEND:20261201T023000Z
+SUMMARY:워싱턴 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:362e1a51441d5efa48302dbd58004e5d271ddbf8@nospo
+DTSTAMP:20261203T003000Z
+DTSTART:20261203T003000Z
+DTEND:20261203T030000Z
+SUMMARY:샬럿 vs 보스턴 (NBA)
+LOCATION:TD Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3254f749150e5538aaa2df36442c29544efe7f8@nospo
+DTSTAMP:20261208T003000Z
+DTSTART:20261208T003000Z
+DTEND:20261208T030000Z
+SUMMARY:샬럿 vs 토론토 (NBA)
+LOCATION:Scotiabank Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c5bbcdf3e398f0a1970b30485eda4a3d12d9d724@nospo
+DTSTAMP:20261211T000000Z
+DTSTART:20261211T000000Z
+DTEND:20261211T023000Z
+SUMMARY:뉴욕 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d87fad7702f10a3f6a5df2af8eb3c76fd308dbae@nospo
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T023000Z
+SUMMARY:샬럿 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:978c01c2c1fe38803b280b81a2d92f994a0a5185@nospo
+DTSTAMP:20261215T000000Z
+DTSTART:20261215T000000Z
+DTEND:20261215T023000Z
+SUMMARY:토론토 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:251f7180db6d5f6b222c04004c25774c91867687@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:LA 클리퍼스 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:8086c80597d81684ac2fddb1c555c71e1dbcea75@nospo
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T000000Z
+DTEND:20261219T023000Z
+SUMMARY:오클라호마시티 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5447ca8bd65f8f4875a77783d11c6c492e0da9b2@nospo
+DTSTAMP:20261219T230000Z
+DTSTART:20261219T230000Z
+DTEND:20261220T013000Z
+SUMMARY:포틀랜드 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:770d42f95197754a707cdffc537173135d1219e1@nospo
+DTSTAMP:20261222T000000Z
+DTSTART:20261222T000000Z
+DTEND:20261222T023000Z
+SUMMARY:필라델피아 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ad591dd631051a77f35c66c1714c5079698da7e@nospo
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T000000Z
+DTEND:20261224T023000Z
+SUMMARY:샬럿 vs 올랜도 (NBA)
+LOCATION:Kia Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:542666244ad24de84212425d9e5a63f78cf93e73@nospo
+DTSTAMP:20261226T203000Z
+DTSTART:20261226T203000Z
+DTEND:20261226T230000Z
+SUMMARY:샬럿 vs 애틀랜타 (NBA)
+LOCATION:State Farm Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0d8e60c9240874ee88058d5cd966692bc78b46e9@nospo
+DTSTAMP:20261227T230000Z
+DTSTART:20261227T230000Z
+DTEND:20261228T013000Z
+SUMMARY:샬럿 vs 마이애미 (NBA)
+LOCATION:Kaseya Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:맨시티 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:3a124866643690af3ee92598255fa04f01dd863a@nospo
+DTSTAMP:20261124T200000Z
+DTSTART:20261124T200000Z
+DTEND:20261124T220000Z
+SUMMARY:맨시티 vs 나폴리 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:40d43f57348a434fcb9ddfeb114d91fccf561b09@nospo
+DTSTAMP:20261129T163000Z
+DTSTART:20261129T163000Z
+DTEND:20261129T183000Z
+SUMMARY:아스날 vs 맨시티 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d2e8054a2a32e8c6ec8743f6f4af521373d9426@nospo
+DTSTAMP:20261202T193000Z
+DTSTART:20261202T193000Z
+DTEND:20261202T213000Z
+SUMMARY:맨시티 vs 리즈 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:bcbe2347420d5dac1336fe0fa68bfe09f1a7bafb@nospo
+DTSTAMP:20261205T200000Z
+DTSTART:20261205T200000Z
+DTEND:20261205T220000Z
+SUMMARY:브렌트포드 vs 맨시티 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d88e98716e4569ac993027799e9275473b799e08@nospo
+DTSTAMP:20261208T200000Z
+DTSTART:20261208T200000Z
+DTEND:20261208T220000Z
+SUMMARY:바르셀로나 vs 맨시티 (챔피언스리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:944e2937afa262c79ebccccdaee0bb5b8ca74a84@nospo
+DTSTAMP:20261212T173000Z
+DTSTART:20261212T173000Z
+DTEND:20261212T193000Z
+SUMMARY:맨시티 vs 첼시 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:7e7e42c4152c09d48e1300f02fe89af8888c2c13@nospo
+DTSTAMP:20261219T150000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T170000Z
+SUMMARY:맨시티 vs 헐 시티 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:727afec2955a15968f18d91ba65be3b46bb5b3a6@nospo
+DTSTAMP:20261226T200000Z
+DTSTART:20261226T200000Z
+DTEND:20261226T220000Z
+SUMMARY:뉴캐슬 vs 맨시티 (프리미어리그)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

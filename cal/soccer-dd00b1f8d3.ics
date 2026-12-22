@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:라요 바예카노 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:49d10b8770e99463fd3852aaf9d5eacb85ecf6e9@nospo
+DTSTAMP:20261128T130000Z
+DTSTART:20261128T130000Z
+DTEND:20261128T150000Z
+SUMMARY:레알 베티스 vs 라요 바예카노 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d9e6c12f0c79668a45085be0eaf6afc1d277e62@nospo
+DTSTAMP:20261205T151500Z
+DTSTART:20261205T151500Z
+DTEND:20261205T171500Z
+SUMMARY:라요 바예카노 vs 레반테 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6d0f00ee8d530e750a0d5a999e6dbf07984cc12e@nospo
+DTSTAMP:20261209T190000Z
+DTSTART:20261209T190000Z
+DTEND:20261209T210000Z
+SUMMARY:라요 바예카노 vs 아틀레틱 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:47f1520e06faecfa770a17c14564fd1af2524b03@nospo
+DTSTAMP:20261212T151500Z
+DTSTART:20261212T151500Z
+DTEND:20261212T171500Z
+SUMMARY:비야레알 vs 라요 바예카노 (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5f5f9fcceadf8cc7fbbb210a49f76f84ae7b118c@nospo
+DTSTAMP:20261220T130000Z
+DTSTART:20261220T130000Z
+DTEND:20261220T150000Z
+SUMMARY:라요 바예카노 vs Málaga (라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

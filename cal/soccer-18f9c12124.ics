@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Casa Pia 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:572103454a560ec59b0114d30f9da3f8b9e8254b@nospo
+DTSTAMP:20261130T201500Z
+DTSTART:20261130T201500Z
+DTEND:20261130T221500Z
+SUMMARY:Casa Pia vs Braga (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b5179f398d95d2c6c54a6c267428254653ea9bd9@nospo
+DTSTAMP:20261206T153000Z
+DTSTART:20261206T153000Z
+DTEND:20261206T173000Z
+SUMMARY:Rio Ave vs Casa Pia (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:35b064312b9a0432f57cc010b55587831c85bee2@nospo
+DTSTAMP:20261213T153000Z
+DTSTART:20261213T153000Z
+DTEND:20261213T173000Z
+SUMMARY:Casa Pia vs CD Nacional (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:87fdeece2550ca13be28975bf53bd370ca69c171@nospo
+DTSTAMP:20261219T203000Z
+DTSTART:20261219T203000Z
+DTEND:20261219T223000Z
+SUMMARY:Arouca vs Casa Pia (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

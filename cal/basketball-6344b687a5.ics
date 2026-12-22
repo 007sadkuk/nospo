@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:피닉스 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:8835877dfcb741cc25d5c5e831c0774829037240@nospo
+DTSTAMP:20261124T010000Z
+DTSTART:20261124T010000Z
+DTEND:20261124T033000Z
+SUMMARY:피닉스 vs 뉴올리언스 (NBA)
+LOCATION:Smoothie King Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c73dd6283fe486913ab8c620a6d9a4283b51e5c8@nospo
+DTSTAMP:20261126T013000Z
+DTSTART:20261126T013000Z
+DTEND:20261126T040000Z
+SUMMARY:피닉스 vs 휴스턴 (NBA)
+LOCATION:Toyota Center (Houston)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6764b6e6aacf022b6534a9f3e61e74059c195ee4@nospo
+DTSTAMP:20261128T020000Z
+DTSTART:20261128T020000Z
+DTEND:20261128T043000Z
+SUMMARY:댈러스 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:440d49d85de9ca4a466e54d15cf8fbe7d386fb3f@nospo
+DTSTAMP:20261129T220000Z
+DTSTART:20261129T220000Z
+DTEND:20261130T003000Z
+SUMMARY:피닉스 vs 유타 (NBA)
+LOCATION:Delta Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b403a37142bb8aa20e3e6d056ec5367a72518fcb@nospo
+DTSTAMP:20261202T020000Z
+DTSTART:20261202T020000Z
+DTEND:20261202T043000Z
+SUMMARY:LA 클리퍼스 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:5a1cdf42059b69f36dcdfb58f61db5177f20f8f7@nospo
+DTSTAMP:20261203T020000Z
+DTSTART:20261203T020000Z
+DTEND:20261203T043000Z
+SUMMARY:새크라멘토 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:b75de97156c59c5abdb6b6c3d8533655f7aa2651@nospo
+DTSTAMP:20261206T203000Z
+DTSTART:20261206T203000Z
+DTEND:20261206T230000Z
+SUMMARY:피닉스 vs 휴스턴 (NBA)
+LOCATION:Toyota Center (Houston)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:54c5dafeb69344c82f1f76b5e8e2488c0469ad34@nospo
+DTSTAMP:20261211T020000Z
+DTSTART:20261211T020000Z
+DTEND:20261211T043000Z
+SUMMARY:오클라호마시티 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0ad82d49c6b4e173d8694e33e1e62ae393ccc1fa@nospo
+DTSTAMP:20261213T020000Z
+DTSTART:20261213T020000Z
+DTEND:20261213T043000Z
+SUMMARY:미네소타 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6c8a9be39ea86ebb3635f97a15ee15a75ed62eed@nospo
+DTSTAMP:20261215T020000Z
+DTSTART:20261215T020000Z
+DTEND:20261215T043000Z
+SUMMARY:애틀랜타 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:681aa3c5758c5afdca825ffd3e3c73a2f9ce61f4@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:피닉스 vs 디트로이트 (NBA)
+LOCATION:Little Caesars Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6c6dec619d7274b51621ff3bed7e129cad7f473d@nospo
+DTSTAMP:20261219T010000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T033000Z
+SUMMARY:피닉스 vs 밀워키 (NBA)
+LOCATION:Fiserv Forum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:0db701be991cb67dcc35ac77e5a7c0d0a6b44d99@nospo
+DTSTAMP:20261220T210000Z
+DTSTART:20261220T210000Z
+DTEND:20261220T233000Z
+SUMMARY:피닉스 vs 멤피스 (NBA)
+LOCATION:FedExForum
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0b4257cccecb0adec6867f9a00251003cfa84fe@nospo
+DTSTAMP:20261222T010000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T033000Z
+SUMMARY:피닉스 vs 미네소타 (NBA)
+LOCATION:Target Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c7b2d250f63674a2c948004b0ce876289aa1015e@nospo
+DTSTAMP:20261224T020000Z
+DTSTART:20261224T020000Z
+DTEND:20261224T043000Z
+SUMMARY:인디애나 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:bccf4e95f68636aa909de352d2a99cc9247fd3b6@nospo
+DTSTAMP:20261227T010000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T033000Z
+SUMMARY:피닉스 vs 댈러스 (NBA)
+LOCATION:American Airlines Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:9c1a8e1195d171e6d989c118c4d2ceec1eb1cbc2@nospo
+DTSTAMP:20261229T020000Z
+DTSTART:20261229T020000Z
+DTEND:20261229T043000Z
+SUMMARY:골든스테이트 vs 피닉스 (NBA)
+LOCATION:Mortgage Matchup Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

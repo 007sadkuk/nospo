@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Braga 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:572103454a560ec59b0114d30f9da3f8b9e8254b@nospo
+DTSTAMP:20261130T201500Z
+DTSTART:20261130T201500Z
+DTEND:20261130T221500Z
+SUMMARY:Casa Pia vs Braga (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e725001ba8adcb2e35f586d2460c974d05062774@nospo
+DTSTAMP:20261205T203000Z
+DTSTART:20261205T203000Z
+DTEND:20261205T223000Z
+SUMMARY:Braga vs Arouca (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a952fdb9c59eeb6046224ec849ff23fccd5a8bc9@nospo
+DTSTAMP:20261214T201500Z
+DTSTART:20261214T201500Z
+DTEND:20261214T221500Z
+SUMMARY:SL Benfica vs Braga (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:6bd47dbace5827b0c248648608bcf5f454cd2e2d@nospo
+DTSTAMP:20261222T184500Z
+DTSTART:20261222T184500Z
+DTEND:20261222T204500Z
+SUMMARY:Braga vs Acad. Viseu (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:641f3bbfa8effe376672765f812fcc1e385fabcc@nospo
+DTSTAMP:20261228T180000Z
+DTSTART:20261228T180000Z
+DTEND:20261228T200000Z
+SUMMARY:Marítimo vs Braga (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

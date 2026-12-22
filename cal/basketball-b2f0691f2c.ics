@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:워싱턴 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:5b85c119bbf91f070bf715befee0d6ffa2501f4f@nospo
+DTSTAMP:20261123T000000Z
+DTSTART:20261123T000000Z
+DTEND:20261123T023000Z
+SUMMARY:올랜도 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:df7a0479134e382c5afe2bd68d4d24023aebd80b@nospo
+DTSTAMP:20261125T010000Z
+DTSTART:20261125T010000Z
+DTEND:20261125T033000Z
+SUMMARY:보스턴 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:35b907fb3957a0adce4ed42ffea4e104b184a05f@nospo
+DTSTAMP:20261128T220000Z
+DTSTART:20261128T220000Z
+DTEND:20261129T003000Z
+SUMMARY:올랜도 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:dc44566cf6597ca456f3b6dd1ca95825e2c737f3@nospo
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T000000Z
+DTEND:20261201T023000Z
+SUMMARY:워싱턴 vs 샬럿 (NBA)
+LOCATION:Spectrum Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3c184db134a65f95f4490ece4fc9af16af8ca8c@nospo
+DTSTAMP:20261204T003000Z
+DTSTART:20261204T003000Z
+DTEND:20261204T030000Z
+SUMMARY:워싱턴 vs 마이애미 (NBA)
+LOCATION:Kaseya Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1541fe0938f0662186f90befcdf44b26ec04a3b@nospo
+DTSTAMP:20261206T230000Z
+DTSTART:20261206T230000Z
+DTEND:20261207T013000Z
+SUMMARY:워싱턴 vs 뉴욕 (NBA)
+LOCATION:Madison Square Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:69e1e13e89a59e943ecd7b7fd48b4aa5fe3205c0@nospo
+DTSTAMP:20261211T000000Z
+DTSTART:20261211T000000Z
+DTEND:20261211T023000Z
+SUMMARY:인디애나 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:d87fad7702f10a3f6a5df2af8eb3c76fd308dbae@nospo
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T023000Z
+SUMMARY:샬럿 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:cace86ea63747a2c922e37aac51f4d442ab0826e@nospo
+DTSTAMP:20261215T003000Z
+DTSTART:20261215T003000Z
+DTEND:20261215T030000Z
+SUMMARY:워싱턴 vs 보스턴 (NBA)
+LOCATION:TD Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:bc5ff89ee8fe5eede487e0b7d55aa734cd5d6f41@nospo
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T023000Z
+SUMMARY:워싱턴 vs 보스턴 (NBA)
+LOCATION:TD Garden
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1d9f4a8f24f56bd8bba8a74968e146d7e279876@nospo
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T000000Z
+DTEND:20261219T023000Z
+SUMMARY:뉴욕 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a51495c9023c1c21f42b52c16431510e6a0abc86@nospo
+DTSTAMP:20261220T200000Z
+DTSTART:20261220T200000Z
+DTEND:20261220T223000Z
+SUMMARY:워싱턴 vs 브루클린 (NBA)
+LOCATION:Barclays Center
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:272e437138a0522e98958f849ae4a47f5bc4e0c3@nospo
+DTSTAMP:20261223T000000Z
+DTSTART:20261223T000000Z
+DTEND:20261223T023000Z
+SUMMARY:토론토 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:63e5002f3f7e342d5d235b725a3dff829e2a5ed1@nospo
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T000000Z
+DTEND:20261224T023000Z
+SUMMARY:클리블랜드 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:a235a427d8dc98fa05eb5c6d3a2e02a534895776@nospo
+DTSTAMP:20261226T180000Z
+DTSTART:20261226T180000Z
+DTEND:20261226T203000Z
+SUMMARY:포틀랜드 vs 워싱턴 (NBA)
+LOCATION:Capital One Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:c3ec72463da178ff8790d4b9362895168fcc93d4@nospo
+DTSTAMP:20261227T230000Z
+DTSTART:20261227T230000Z
+DTEND:20261228T013000Z
+SUMMARY:워싱턴 vs 클리블랜드 (NBA)
+LOCATION:Rocket Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR

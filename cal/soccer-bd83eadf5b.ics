@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//nospo//schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CD Nacional 경기 일정 · 노스포
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:d09513f0256b073ffb7d6a8f436ee13e6c545f26@nospo
+DTSTAMP:20261127T201500Z
+DTSTART:20261127T201500Z
+DTEND:20261127T221500Z
+SUMMARY:Marítimo vs CD Nacional (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:31dc4a1e0e674667e37cac2262880451afd3e450@nospo
+DTSTAMP:20261205T153000Z
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+SUMMARY:CD Nacional vs SL Benfica (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:35b064312b9a0432f57cc010b55587831c85bee2@nospo
+DTSTAMP:20261213T153000Z
+DTSTART:20261213T153000Z
+DTEND:20261213T173000Z
+SUMMARY:Casa Pia vs CD Nacional (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:1022f3ba325df2ff7d495b50c3a15457d950c3a9@nospo
+DTSTAMP:20261220T153000Z
+DTSTART:20261220T153000Z
+DTEND:20261220T173000Z
+SUMMARY:CD Nacional vs Moreirense (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+BEGIN:VEVENT
+UID:257c63a60a87b3cde9211bf2f4133510da7effd4@nospo
+DTSTAMP:20261228T204500Z
+DTSTART:20261228T204500Z
+DTEND:20261228T224500Z
+SUMMARY:포르투 vs CD Nacional (프리메이라리가)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
+END:VCALENDAR
