@@ -77,4 +77,14 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:9547ecf28ead0ea2ff94645b2ec52a0ff5c3e39c@nospo
+DTSTAMP:20270101T150000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Wrexham vs Bolton (EFL 챔피언십)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR
