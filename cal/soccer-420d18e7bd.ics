@@ -47,4 +47,14 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:47a99a3cd4b743662711293be946c4dcbbd334fa@nospo
+DTSTAMP:20270102T140000Z
+DTSTART:20270102T140000Z
+DTEND:20270102T160000Z
+SUMMARY:토리노 vs Venezia FC (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR

@@ -47,4 +47,14 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:66f59fedc05120709e697a1ec91c96fae5412728@nospo
+DTSTAMP:20270102T113000Z
+DTSTART:20270102T113000Z
+DTEND:20270102T133000Z
+SUMMARY:칼리아리 vs 제노아 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR
