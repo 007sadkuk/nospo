@@ -183,4 +183,15 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:5166019443244866dbed2029b7d8193d9a44cc63@nospo
+DTSTAMP:20270102T220000Z
+DTSTART:20270102T220000Z
+DTEND:20270103T003000Z
+SUMMARY:뉴욕 vs 덴버 (NBA)
+LOCATION:Ball Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR
