@@ -183,4 +183,15 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:ee489ce5e199dac4bbc47bddc26d76d291f3268c@nospo
+DTSTAMP:20270102T003000Z
+DTSTART:20270102T003000Z
+DTEND:20270102T030000Z
+SUMMARY:올랜도 vs 디트로이트 (NBA)
+LOCATION:Little Caesars Arena
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR
