@@ -47,4 +47,14 @@ DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
  트 보기\nhttps://nospo.siume.co.kr/
 URL:https://nospo.siume.co.kr/
 END:VEVENT
+BEGIN:VEVENT
+UID:f11c52405f7491690003e91ecffc9ab414220539@nospo
+DTSTAMP:20270106T113000Z
+DTSTART:20270106T113000Z
+DTEND:20270106T133000Z
+SUMMARY:유벤투스 vs 토리노 (세리에A)
+DESCRIPTION:경기 끝나면 노스포에서 결과 없이 하이라이
+ 트 보기\nhttps://nospo.siume.co.kr/
+URL:https://nospo.siume.co.kr/
+END:VEVENT
 END:VCALENDAR
