@@ -130,7 +130,7 @@ function stripStage(t) { return String(t || '').replace(/^(준?PO|승강\s*PO|�
 // 풀 하이라이트: '풀 하이라이트'라고 적혔거나, SPOTV·TVING처럼 분 표시 없이 올라오는 긴 영상 (길이를 알 때 5분 미만이면 제외)
 const LONG_CH = /SPOTV FOOTBALL|TVING/i;
 const secs = len => String(len || '').split(':').reduce((a, x) => a * 60 + Number(x), 0);
-function videoKind(rawTitle, len) {
+function videoKind(rawTitle, len, league = '') {
   const title = rawTitle.normalize('NFKC');   // '２분'처럼 전각 숫자로 올라온 제목도 읽기
   const g = title.match(/게임\s*(\d+)/);
   if (g) return { kind: 'game', n: Number(g[1]), label: `게임 ${g[1]}` };
@@ -138,7 +138,7 @@ function videoKind(rawTitle, len) {
   if (/풀\s*하이라이트/i.test(title)) return { kind: 'full', label: '풀 하이라이트' };
   const min = title.match(/(\d+)\s*분\s*(하이라이트|요약)/);
   if (min) return { kind: 'main', label: `${min[1]}분 ${min[2]}` };
-  if (LONG_CH.test(title) && /하이라이트/.test(title) && !(len && secs(len) < 300)) return { kind: 'full', label: '풀 하이라이트' };
+  if ((LONG_CH.test(title) || /^KB[LO]/.test(league)) && /하이라이트/.test(title) && !(len && secs(len) < 300)) return { kind: 'full', label: '풀 하이라이트' };
   return { kind: 'main', label: '하이라이트' };
 }
 const SKIP = /주요장면|모음|클러치|인터뷰|TOP\s?\d|예고|프리뷰|리뷰|#shorts|쇼츠|현지해설|이슈/i;
@@ -183,7 +183,7 @@ for (const src of sources) {
       const t = parseTeams(it.title);
       if (!t) continue;
       if (src.sport === 'baseball' && !(KBO_TEAMS.some(k => t.a.includes(k)) && KBO_TEAMS.some(k => t.b.includes(k)))) continue;
-      const vk = src.kind === 'vod' ? { kind: 'vod', label: '풀영상' } : videoKind(it.title, it.len);
+      const vk = src.kind === 'vod' ? { kind: 'vod', label: '풀영상' } : videoKind(it.title, it.len, league);
       found.push({ ...it, ...t, sport: src.sport, league, ...vk });
       n++;
     }
