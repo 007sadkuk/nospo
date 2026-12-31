@@ -126,11 +126,19 @@ function parseTeams(title) {
 }
 // 팀 이름 앞에 붙은 단계 표시(PO, 준PO, 승강PO) 떼기
 function stripStage(t) { return String(t || '').replace(/^(준?PO|승강\s*PO|플레이오프|준플레이오프)\s+/, '').trim(); }
-function videoKind(title) {
+// 짧은 하이라이트: 제목에 분이 적힌 것(2분·3분·5분 하이라이트, 1분 요약) → 그 이름 그대로
+// 풀 하이라이트: '풀 하이라이트'라고 적혔거나, SPOTV·TVING처럼 분 표시 없이 올라오는 긴 영상 (길이를 알 때 5분 미만이면 제외)
+const LONG_CH = /SPOTV FOOTBALL|TVING/i;
+const secs = len => String(len || '').split(':').reduce((a, x) => a * 60 + Number(x), 0);
+function videoKind(rawTitle, len) {
+  const title = rawTitle.normalize('NFKC');   // '２분'처럼 전각 숫자로 올라온 제목도 읽기
   const g = title.match(/게임\s*(\d+)/);
   if (g) return { kind: 'game', n: Number(g[1]), label: `게임 ${g[1]}` };
   if (/Full VOD|풀영상|풀경기|풀 경기|전체 경기/i.test(title)) return { kind: 'vod', label: '풀영상' };
   if (/풀\s*하이라이트/i.test(title)) return { kind: 'full', label: '풀 하이라이트' };
+  const min = title.match(/(\d+)\s*분\s*(하이라이트|요약)/);
+  if (min) return { kind: 'main', label: `${min[1]}분 ${min[2]}` };
+  if (LONG_CH.test(title) && /하이라이트/.test(title) && !(len && secs(len) < 300)) return { kind: 'full', label: '풀 하이라이트' };
   return { kind: 'main', label: '하이라이트' };
 }
 const SKIP = /주요장면|모음|클러치|인터뷰|TOP\s?\d|예고|프리뷰|리뷰|#shorts|쇼츠|현지해설|이슈/i;
@@ -175,7 +183,7 @@ for (const src of sources) {
       const t = parseTeams(it.title);
       if (!t) continue;
       if (src.sport === 'baseball' && !(KBO_TEAMS.some(k => t.a.includes(k)) && KBO_TEAMS.some(k => t.b.includes(k)))) continue;
-      const vk = src.kind === 'vod' ? { kind: 'vod', label: '풀영상' } : videoKind(it.title);
+      const vk = src.kind === 'vod' ? { kind: 'vod', label: '풀영상' } : videoKind(it.title, it.len);
       found.push({ ...it, ...t, sport: src.sport, league, ...vk });
       n++;
     }
@@ -240,6 +248,12 @@ for (const f of found.sort((x, y) => (dateCache[y.id] || '').localeCompare(dateC
 if (old.v === VERSION) {
   for (const m of old.matches || []) {
     if (m.manual || !m.date || m.date < cutoff) continue;
+    // 이번에 일부 영상만 다시 보였으면, 안 보인 나머지(예: 풀 하이라이트)를 그 경기에 이어 붙임
+    const cur = matches.find(x => x.videos.some(w => (m.videos || []).some(v => v.id === w.id)));
+    if (cur) {
+      for (const v of m.videos || []) if (!seen.has(v.id) && !cur.videos.some(w => w.kind === v.kind && w.n === v.n)) { cur.videos.push(v); seen.add(v.id); }
+      continue;
+    }
     if ((m.videos || []).some(v => seen.has(v.id))) continue;
     if (!sources.some(src => src.sport === m.sport)) continue;
     m.teams = m.teams.split(' vs ').map(stripStage).join(' vs ');   // 예전에 'PO 서울E'처럼 저장된 이름 정리

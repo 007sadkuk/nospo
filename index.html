@@ -833,8 +833,8 @@ const SEEN = () => '';   // '시청함' 표시는 안 씀
 // 영상 이름 + 길이 (예: 하이라이트 3분, 풀 하이라이트 12분)
 const MIN = len => { const p = String(len || '').split(':').map(Number); if (p.some(isNaN) || p.length < 2) return 0; const s = p.reduce((a, x) => a * 60 + x, 0); return Math.max(1, Math.round(s / 60)); };
 const VL = v => { const n = MIN(v.len); return n ? `${v.label} ${n >= 60 ? Math.floor(n / 60) + '시간 ' + (n % 60 ? n % 60 + '분' : '') : n + '분'}`.trim() : v.label; };
-// 영상 종류는 세 가지 이름만: 하이라이트 / 풀 하이라이트 / 풀영상
-const KL = v => ({ main: '하이라이트', full: '풀 하이라이트', vod: '풀영상' })[v.kind] || v.label;
+// 영상 이름: 짧은 건 분까지(2분 하이라이트, 1분 요약) / 풀 하이라이트 / 풀영상
+const KL = v => ({ full: '풀 하이라이트', vod: '풀영상' })[v.kind] || v.label;
 // 있는 종류만 버튼으로 (하나면 하나, 둘이면 둘). withMain=false면 대표 버튼과 겹치는 첫 영상은 빼고
 function extras(m, cls = 'sub', withMain = true) {
   const kinds = ['main', 'full', 'vod'].map(k => m.videos.find(v => v.kind === k)).filter(Boolean);
